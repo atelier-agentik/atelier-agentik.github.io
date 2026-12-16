@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcul des pénalités de retard 2026-2027 : taux BCE + 10, indemnité 40 € et relance</title>
+<meta name="description" content="Facture impayée ? Calcule les pénalités de retard au bon taux (BCE + 10 points, semestre par semestre), l'indemnité de 40 € et copie une relance prête à envoyer. Gratuit, rien n'est envoyé.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="Calcul des pénalités de retard 2026-2027 : taux BCE + 10, indemnité 40 € et relance">
+<meta property="og:description" content="Facture impayée ? Calcule les pénalités de retard au bon taux (BCE + 10 points, semestre par semestre), l'indemnité de 40 € et copie une relance prête à envoyer. Gratuit, rien n'est envoyé.">
+<meta property="og:image" content="https://atelier-agentik.github.io/img/og-accueil.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Atelier Agentik">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://atelier-agentik.github.io/outils/penalites-retard.html">
+<meta property="og:url" content="https://atelier-agentik.github.io/outils/penalites-retard.html">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/logo.png">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.sim{display:grid;grid-template-columns:420px minmax(0,1fr);gap:22px;align-items:start;padding-bottom:110px}
+@media(max-width:980px){.sim{grid-template-columns:1fr}}
+.controls{position:sticky;top:96px;background:linear-gradient(180deg,var(--night-3),var(--night-2));border:1px solid var(--edge);border-radius:24px;padding:26px;display:grid;gap:26px}
+@media(max-width:980px){.controls{position:static}}
+.controls>*,.money,.money .box{min-width:0}
+.ctl-h{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fog-2);margin-bottom:12px}
+.ctl-h b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,107,53,.15);color:var(--orange-2);font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--night);border:1px solid var(--edge)}
+.seg label{position:relative;display:grid;place-items:center;min-height:46px;padding:4px 6px;border-radius:10px;font-size:14px;font-weight:550;color:var(--fog);cursor:pointer;text-align:center;line-height:1.2;transition:background .2s,color .2s}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--snow);color:var(--ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:2px}
+.money{display:grid;gap:10px}
+.money+.money{margin-top:16px}
+.money .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--fog)}
+.money .box{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--edge-2);padding-bottom:6px;transition:border-color .2s}
+.money .box:focus-within{border-color:var(--orange)}
+.money input[type=text]{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:var(--snow);font:700 40px/1.1 var(--display);letter-spacing:-.04em;padding:0;font-variant-numeric:tabular-nums}
+.money input[type=text]::placeholder{color:#4a4955}
+.money .box span{font:600 22px var(--display);color:var(--fog-2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--v,0%),rgba(255,255,255,.1) var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.1)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--orange)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--snow);border:4px solid var(--orange);margin-top:-8px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--snow);border:4px solid var(--orange)}
+.date{width:100%;background:var(--night);border:1px solid var(--edge-2);border-radius:12px;color:var(--snow);font:500 16px var(--sans);padding:12px 14px;min-height:48px;color-scheme:dark}
+.date:focus{outline:0;border-color:var(--orange)}
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fog-2);margin:0;padding-top:18px;border-top:1px solid var(--edge)}
+.privacy svg{width:16px;height:16px;flex:none;color:var(--mint);margin-top:2px}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.dash{grid-template-columns:1fr}}
+.card{background:var(--night-2);border:1px solid var(--edge);border-radius:24px;padding:26px;display:grid;gap:14px;align-content:start;position:relative;overflow:hidden}
+.card.span{grid-column:1/-1}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fog-2)}
+.card h2{margin:0;font:700 clamp(26px,3vw,36px)/1.08 var(--display);letter-spacing:-.04em}
+.card h3{margin:0;font:700 22px/1.15 var(--display);letter-spacing:-.03em}
+.card p{margin:0;color:var(--fog);font-size:15px;line-height:1.6}
+.card.hero-card{background:radial-gradient(500px 260px at 100% 0%,var(--glow,rgba(255,107,53,.18)),transparent 70%),var(--night-2)}
+.card.hero-card.ok{--glow:rgba(91,227,161,.16)}.card.hero-card.warn{--glow:rgba(255,192,77,.18)}.card.hero-card.bad{--glow:rgba(255,107,122,.2)}
+.bignum{font:800 clamp(44px,6vw,68px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.bignum small{font:500 16px var(--sans);letter-spacing:0;color:var(--fog);margin-left:8px}
+.gauge{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.07);margin:28px 0 30px}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--mint);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.gauge i.warn{background:linear-gradient(90deg,var(--mint),var(--amber))}.gauge i.bad{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.gauge u{position:absolute;top:-6px;bottom:-6px;width:2px;border-radius:2px;background:var(--snow);opacity:.75}
+.gauge u span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11.5px var(--mono);color:var(--fog);text-decoration:none}
+.gauge u.lo span{top:calc(100% + 6px);bottom:auto}
+.gauge u.r span{left:auto;right:-2px;transform:none}
+.lines{display:grid;gap:8px;font-size:14.5px;color:var(--fog)}
+.lines div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding-top:8px}
+.lines b{color:var(--snow);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mention{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--night);border:1px solid var(--edge-2);border-radius:14px;padding:12px 12px 12px 16px;font:14.5px/1.45 var(--mono);color:var(--peach)}
+.mention button{font:600 13px var(--sans);color:var(--snow);background:rgba(255,255,255,.07);border:1px solid var(--edge-2);border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer;flex:none}
+.mention button:hover{background:rgba(255,255,255,.14)}
+.empty{grid-column:1/-1;display:grid;place-items:center;text-align:center;gap:10px;min-height:420px;border:1.5px dashed var(--edge-2);border-radius:24px;padding:40px;color:var(--fog)}
+.empty b{font:700 26px var(--display);letter-spacing:-.03em;color:var(--snow)}
+.empty .ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.empty .ex button{font:500 14px var(--sans);color:var(--snow);background:rgba(255,255,255,.05);border:1px solid var(--edge-2);border-radius:99px;min-height:40px;padding:0 16px;cursor:pointer}
+.empty .ex button:hover{border-color:var(--orange);background:rgba(255,107,53,.1)}
+.cta-card{background:var(--orange);color:#1a0b04;border:0}
+.cta-card p{color:#3b1606}
+.cta-card .top{color:#5a2108}
+.cta-card .btn{justify-self:start;background:#160904;color:#fff}
+.rules{background:var(--paper);color:var(--ink)}
+.rules .inner{max-width:860px;margin:0 auto;padding:90px 28px 100px}
+.rules h2{font:700 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 10px}
+.rules ul{padding-left:1.2em;color:#2a2830;font-size:16.5px;line-height:1.7}
+.rules li{margin-bottom:10px}.rules li::marker{color:var(--orange)}
+.rules .small{font-size:13.5px;color:var(--ink-3)}
+.sim-hero{padding:140px 0 44px;position:relative;isolation:isolate}
+.sim-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 85% 0%,rgba(255,107,53,.22),transparent 70%)}
+.sim-hero .sub{margin-top:20px}
+.controls{max-height:calc(100vh - 116px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a3945 transparent}
+@media(max-width:980px){.controls{max-height:none;overflow:visible}}
+.select{width:100%;margin-top:12px;background:var(--night);border:1px solid var(--edge-2);border-radius:12px;color:var(--snow);font:500 15px var(--sans);padding:12px 40px 12px 14px;min-height:48px;color-scheme:dark;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a6b3' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;cursor:pointer}
+.select:focus{outline:0;border-color:var(--orange)}
+.field-lab{display:block;font-size:14px;color:var(--fog);margin:0 0 8px}
+.hint{font-size:12.5px;color:var(--fog-2);margin:8px 0 0;line-height:1.5}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--edge);cursor:pointer;font-size:14.5px;color:var(--snow)}
+.switch small{display:block;color:var(--fog-2);font-size:12.5px;margin-top:2px}
+.switch input{-webkit-appearance:none;appearance:none;flex:none;width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--snow);transition:transform .2s}
+.switch input:checked{background:var(--orange)}.switch input:checked::after{transform:translateX(18px)}
+.switch input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.n1note{font-size:14px;color:var(--fog);background:var(--night);border:1px dashed var(--edge-2);border-radius:12px;padding:12px 14px;margin:0}
+.split{display:flex;height:16px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.07);margin:6px 0 2px}
+.split i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.split i+i{box-shadow:-2px 0 0 var(--night-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--fog)}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.proj{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--fog)}
+.proj svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--orange-2)}
+.proj b{color:var(--snow);font-weight:600}
+.note{font-size:13px;color:var(--fog-2);line-height:1.55}
+.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.share button{font:600 13px var(--sans);color:var(--snow);background:rgba(255,255,255,.06);border:1px solid var(--edge-2);border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer}
+.share button:hover{background:rgba(255,255,255,.12)}
+.rules h3{font:700 24px/1.15 var(--display);letter-spacing:-.03em;margin:46px 0 4px}
+.rules h3.faq-q{font:650 18px/1.35 var(--sans);letter-spacing:0;margin:24px 0 4px;color:var(--ink)}.rules .faq-q+p{margin:0;color:#2a2830;font-size:16px;line-height:1.65}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.txt{width:100%;background:var(--night);border:1px solid var(--edge-2);border-radius:12px;color:var(--snow);font:500 16px var(--sans);padding:12px 14px;min-height:48px}
+.txt:focus{outline:0;border-color:var(--orange)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.segs{width:100%;border-collapse:collapse;font-size:14px;color:var(--fog);font-variant-numeric:tabular-nums}
+.segs th{font:500 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fog-2);text-align:left;padding:0 0 8px}
+.segs td{border-top:1px solid var(--edge);padding:9px 0}
+.segs th:not(:first-child),.segs td:not(:first-child){text-align:right}
+.segs td:last-child{color:var(--snow);font-weight:600}
+.letter{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px 22px;font:15px/1.65 var(--sans);white-space:pre-wrap}
+.todo{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.todo li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--fog)}
+.todo li b{color:var(--snow)}
+.todo li i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);font-style:normal;background:rgba(255,255,255,.07);color:var(--fog)}
+.todo li.on i{background:var(--orange);color:#1a0b04}.todo li.done i{background:rgba(91,227,161,.16);color:var(--mint)}
+.todo li.on b{color:var(--orange-2)}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://atelier-agentik.github.io/outils/penalites-retard.html#app","name":"Calculateur de pénalités de retard et indemnité de 40 €","url":"https://atelier-agentik.github.io/outils/penalites-retard.html","description":"Calcule les pénalités de retard d'une facture impayée (taux BCE + 10 points ou taux légal, semestre par semestre), l'indemnité forfaitaire de 40 € et génère la relance.","applicationCategory":"FinanceApplication","operatingSystem":"Tous (navigateur web)","inLanguage":"fr-FR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-16","publisher":{"@id":"https://atelier-agentik.github.io/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://atelier-agentik.github.io/"},{"@type":"ListItem","position":2,"name":"Pénalités de retard"}]},{"@type":"Organization","@id":"https://atelier-agentik.github.io/#org","name":"Atelier Agentik","url":"https://atelier-agentik.github.io/","logo":{"@type":"ImageObject","url":"https://atelier-agentik.github.io/img/logo.png"},"description":"Skills pour Claude, guides et outils gratuits en français pour micro-entrepreneurs et chercheurs d'emploi.","sameAs":["https://github.com/atelier-agentik","https://atelieragentik.gumroad.com"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel est le taux des pénalités de retard entre professionnels ?","acceptedAnswer":{"@type":"Answer","text":"Sans autre taux écrit sur la facture, c'est le taux de la BCE majoré de 10 points : 12,15 % au 1er semestre 2026, 12,40 % au 2e semestre 2026, et 12,65 % prévu au 1er semestre 2027 sous réserve de la décision de la BCE du 17 décembre 2026."}},{"@type":"Question","name":"L'indemnité forfaitaire de 40 € est-elle due à chaque fois ?","acceptedAnswer":{"@type":"Answer","text":"Oui, entre professionnels : 40 € par facture payée en retard, en plus des pénalités, sans relance préalable. Elle ne s'applique pas à un client particulier."}},{"@type":"Question","name":"Faut-il relancer le client avant de compter des pénalités ?","acceptedAnswer":{"@type":"Answer","text":"Avec un client professionnel, non : les pénalités courent dès le lendemain de l'échéance. Avec un particulier, les intérêts au taux légal ne courent qu'à partir de la réception d'une mise en demeure."}},{"@type":"Question","name":"Comment calcule-t-on les pénalités de retard ?","acceptedAnswer":{"@type":"Answer","text":"Montant dû × taux annuel × nombre de jours de retard / 365. Quand le retard couvre plusieurs semestres, chaque période est calculée avec le taux de son semestre."}}]}]}</script>
+</head><body><a class="skip" href="#contenu">Aller au contenu</a>
+<div class="nav-shell"><nav class="nav" aria-label="Navigation principale">
+<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<ul><li><a href="../outils/seuils-micro-entreprise.html">Simulateur</a></li><li><a href="../#guides">Guides</a></li><li><a href="../#packs">Packs</a></li><li><a href="../#faq">FAQ</a></li></ul>
+<a class="btn btn-orange btn-sm" href="../#packs">Voir les packs</a>
+</nav></div>
+<main id="contenu">
+<section class="sim-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span>Outils<span>/</span>Pénalités de retard</nav>
+<h1 class="display h-l">Facture impayée&nbsp;: calcule ce que ton client te doit <span class="serif o">vraiment.</span></h1>
+<p class="sub">Pénalités au bon taux, semestre par semestre, indemnité de 40 € et texte de relance prêt à copier. Pour les micro-entrepreneurs et indépendants.</p>
+</div></section>
+
+<div class="wrap sim">
+<form class="controls" id="f" onsubmit="return false" aria-label="Ta facture">
+<div><div class="ctl-h"><b>1</b>Ton client</div>
+<div class="seg two" role="radiogroup" aria-label="Type de client">
+<label><input type="radio" name="cli" value="pro" checked>Professionnel</label>
+<label><input type="radio" name="cli" value="part">Particulier</label>
+</div></div>
+<div><div class="ctl-h"><b>2</b>La facture</div>
+<div class="money"><label class="lab" for="mt"><span>Montant dû (TTC)</span></label><div class="box"><input type="text" id="mt" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div><input type="range" id="mt_r" min="0" max="20000" step="50" value="0" aria-label="Curseur du montant dû"></div>
+<div class="row2" style="margin-top:16px">
+<div><label class="field-lab" for="ech">Date d'échéance</label><input class="date" type="date" id="ech"></div>
+<div><label class="field-lab" for="num">N° de facture</label><input class="txt" type="text" id="num" placeholder="2026-042" autocomplete="off"></div>
+</div>
+<div style="margin-top:14px"><label class="field-lab" for="paye">Déjà reçu (acompte, paiement partiel)</label><input class="txt" type="text" id="paye" inputmode="decimal" placeholder="0 €" autocomplete="off"></div>
+</div>
+<div class="pro-only"><div class="ctl-h"><b>3</b>Taux des pénalités</div>
+<select class="select" id="mode" aria-label="Taux des pénalités" style="margin-top:0">
+<option value="bce">Taux légal par défaut : BCE + 10 points</option>
+<option value="fixe">Le taux écrit sur ma facture</option>
+</select>
+<div id="fixe-box" hidden style="margin-top:12px"><label class="field-lab" for="taux">Taux annuel écrit sur la facture</label><input class="txt" type="text" id="taux" inputmode="decimal" placeholder="ex. 12,4 %"></div>
+</div>
+<div class="part-only" hidden><div class="ctl-h"><b>3</b>Mise en demeure</div>
+<label class="field-lab" for="med">Date de réception de la mise en demeure</label><input class="date" type="date" id="med">
+<p class="hint">Avec un particulier, les intérêts ne courent qu'à partir de la mise en demeure, au taux de l'intérêt légal.</p></div>
+<div><div class="ctl-h"><b>4</b>Date du calcul</div><input class="date" type="date" id="d" aria-label="Date du calcul"></div>
+<p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Rien n'est envoyé ni enregistré : tout est calculé sur ton appareil.</span></p>
+</form>
+<div class="dash" id="out" aria-live="polite"></div>
+</div>
+
+<section class="rules"><div class="inner">
+<div class="kicker" style="color:var(--ink-3)"><i></i>Les règles utilisées</div>
+<h2>Comment le calcul est fait</h2>
+<div class="table-wrap"><table>
+<tr><th>Semestre</th><th class="num">Taux BCE</th><th class="num">Pénalités pro (BCE + 10)</th><th class="num">Intérêt légal (créancier pro)</th></tr>
+<tr><td>1<sup>er</sup> semestre 2025</td><td class="num">3,15 %</td><td class="num">13,15 %</td><td class="num">3,71 %</td></tr>
+<tr><td>2<sup>e</sup> semestre 2025</td><td class="num">2,15 %</td><td class="num">12,15 %</td><td class="num">2,76 %</td></tr>
+<tr><td>1<sup>er</sup> semestre 2026</td><td class="num">2,15 %</td><td class="num">12,15 %</td><td class="num">2,62 %</td></tr>
+<tr><td>2<sup>e</sup> semestre 2026</td><td class="num">2,40 %</td><td class="num">12,40 %</td><td class="num">2,75 %</td></tr>
+<tr><td>1<sup>er</sup> semestre 2027 (provisoire)</td><td class="num">2,65 %</td><td class="num">12,65 %</td><td class="num">à paraître</td></tr>
+</table></div>
+<ul>
+<li><b>Client professionnel</b> : les pénalités sont dues dès le lendemain de l'échéance, sans relance (art. L. 441-10 du Code de commerce). Sans taux écrit sur la facture, c'est le taux de la BCE + 10 points, révisé chaque semestre (taux au 1<sup>er</sup> janvier, puis au 1<sup>er</sup> juillet). Un taux écrit ne peut pas être inférieur à 3 fois le taux de l'intérêt légal.</li>
+<li><b>Indemnité forfaitaire de 40 €</b> pour frais de recouvrement, par facture payée en retard, uniquement entre professionnels (art. D. 441-5).</li>
+<li><b>Client particulier</b> : pas de pénalités automatiques ni d'indemnité de 40 €. Les intérêts courent au taux de l'intérêt légal à partir de la mise en demeure (art. 1231-6 du Code civil). Toi, professionnel, tu appliques le taux « autres cas ».</li>
+<li>Calcul en intérêts simples : montant × taux × jours de retard / 365, semestre par semestre. Les paiements partiels saisis sont déduits du montant dû.</li>
+</ul>
+<h2 style="margin-top:56px">Questions fréquentes</h2>
+<h3 class="faq-q">Quel est le taux des pénalités de retard entre professionnels ?</h3><p>Sans autre taux écrit sur la facture, c'est le taux de la BCE majoré de 10 points : 12,15 % au 1<sup>er</sup> semestre 2026, 12,40 % au 2<sup>e</sup> semestre 2026, et 12,65 % prévu au 1<sup>er</sup> semestre 2027 sous réserve de la décision de la BCE du 17 décembre 2026.</p>
+<h3 class="faq-q">L'indemnité forfaitaire de 40 € est-elle due à chaque fois ?</h3><p>Oui, entre professionnels : 40 € par facture payée en retard, en plus des pénalités, sans relance préalable. Elle ne s'applique pas à un client particulier.</p>
+<h3 class="faq-q">Faut-il relancer le client avant de compter des pénalités ?</h3><p>Avec un client professionnel, non : les pénalités courent dès le lendemain de l'échéance. Avec un particulier, les intérêts au taux légal ne courent qu'à partir de la réception d'une mise en demeure.</p>
+<h3 class="faq-q">Comment calcule-t-on les pénalités de retard ?</h3><p>Montant dû × taux annuel × nombre de jours de retard / 365. Quand le retard couvre plusieurs semestres, chaque période est calculée avec le taux de son semestre.</p>
+<p class="small">Taux à jour au 16 décembre 2026 (sources : Banque de France, service-public.gouv.fr). Le taux de la BCE pour le 1<sup>er</sup> semestre 2027 sera fixé après sa réunion du 17 décembre 2026, et le taux de l'intérêt légal du 1<sup>er</sup> semestre 2027 paraît fin décembre : en attendant, les derniers taux connus sont utilisés et signalés comme provisoires. Cet outil donne une indication et ne remplace pas l'avis d'un professionnel.</p>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<p>Des skills et des guides en français pour que ton assistant IA fasse vraiment le travail. Sans pub, sans traceur, sans inscription.</p></div>
+<div><h4>Ressources</h4><ul>
+<li><a href="../outils/seuils-micro-entreprise.html">Simulateur micro-entreprise</a></li>
+<li><a href="../outils/penalites-retard.html">Calcul des pénalités de retard</a></li>
+<li><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Facture électronique 2027</a></li>
+<li><a href="../articles/adapter-cv-offre-avec-ia.html">Adapter son CV avec l'IA</a></li>
+<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits sur GitHub</a></li></ul></div>
+<div><h4>Packs</h4><ul>
+<li><a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/mgahk">Paid MCP Server Kit</a></li>
+<li><a href="https://atelieragentik.gumroad.com">Toute la boutique</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Atelier Agentik</span><span>Contenus indicatifs : vérifie toujours les sources officielles.</span></div>
+<div class="wordmark" aria-hidden="true">Atelier Agentik</div>
+</div></footer>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}));
+const links=[...document.querySelectorAll('.toc a')];if(links.length){const hs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const on=()=>{let i=0;hs.forEach((h,k)=>{if(h.getBoundingClientRect().top<140)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))};addEventListener('scroll',on,{passive:true});on()}})();
+</script><script>
+(()=>{
+// Taux BCE (opérations principales de refinancement) au 1er janvier (S1) et au 1er juillet (S2)
+const BCE={'2024-1':4.5,'2024-2':4.25,'2025-1':3.15,'2025-2':2.15,'2026-1':2.15,'2026-2':2.40,'2027-1':2.65};
+const BCE_PROV={'2027-1':1};
+// Taux de l'intérêt légal, cas « autres cas » (créancier professionnel)
+const LEG={'2024-1':5.07,'2024-2':4.92,'2025-1':3.71,'2025-2':2.76,'2026-1':2.62,'2026-2':2.75};
+const $=id=>document.getElementById(id);
+const fmt=(n,dec=0)=>n.toLocaleString('fr-FR',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace(/ /g,' ');
+const eur=n=>fmt(n,2)+' €',eur0=n=>fmt(Math.round(n))+' €';
+const pc=x=>fmt(x,2)+' %';
+const parse=v=>{const s=String(v).replace(/\s| |€|%/g,'').replace(',','.');if(s==='')return null;const n=parseFloat(s);return isFinite(n)?n:null};
+const day=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return y&&m&&d?new Date(y,m-1,d,12):null};
+const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const dd=(a,b)=>Math.round((b-a)/864e5);
+const add=(x,n)=>new Date(x.getFullYear(),x.getMonth(),x.getDate()+n,12);
+const dfr=x=>String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear();
+const sem=x=>x.getFullYear()+'-'+(x.getMonth()<6?1:2);
+const finSem=x=>x.getMonth()<6?new Date(x.getFullYear(),5,30,12):new Date(x.getFullYear(),11,31,12);
+const keys=o=>Object.keys(o).sort();
+function rate(mode,x,fixe){const s=sem(x);
+  if(mode==='fixe')return{t:fixe,prov:false};
+  const T=mode==='bce'?BCE:LEG,ks=keys(T);
+  if(s<ks[0])return null;
+  if(T[s]!==undefined)return{t:T[s]+(mode==='bce'?10:0),prov:mode==='bce'&&!!BCE_PROV[s]};
+  const last=ks[ks.length-1];return{t:T[last]+(mode==='bce'?10:0),prov:true}}
+const cli=()=>document.querySelector('input[name=cli]:checked').value;
+$('mt').addEventListener('input',()=>{const v=parse($('mt').value)||0,r=$('mt_r');r.value=Math.min(v,r.max);r.style.setProperty('--v',Math.min(v,r.max)/r.max*100+'%');run()});
+$('mt').addEventListener('blur',()=>{const v=parse($('mt').value);if(v!==null)$('mt').value=fmt(v,v%1?2:0)});
+$('mt_r').addEventListener('input',e=>{const v=+e.target.value;$('mt').value=v?fmt(v):'';e.target.style.setProperty('--v',v/e.target.max*100+'%');run()});
+['ech','num','paye','taux','med','d'].forEach(id=>$(id).addEventListener('input',run));
+$('mode').addEventListener('change',()=>{$('fixe-box').hidden=$('mode').value!=='fixe';run()});
+document.querySelectorAll('input[name=cli]').forEach(r=>r.addEventListener('change',()=>{const p=cli()==='pro';document.querySelector('.pro-only').hidden=!p;document.querySelector('.part-only').hidden=p;run()}));
+$('d').value=ymd(new Date());
+window.__ex=(m,j,p)=>{const d=day($('d').value);document.querySelector(`input[name=cli][value=${p?'pro':'part'}]`).click();$('mt').value=fmt(m);$('mt').dispatchEvent(new Event('input'));$('ech').value=ymd(add(d,-j));if(!p)$('med').value=ymd(add(d,-Math.max(1,j-30)));run()};
+function run(){
+  const pro=cli()==='pro',out=$('out'),d=day($('d').value)||day(ymd(new Date()));
+  const mt=parse($('mt').value),ech=day($('ech').value),paye=parse($('paye').value)||0,num=$('num').value.trim();
+  if(!mt||!ech){out.innerHTML=`<div class="empty"><div><b>Le détail apparaîtra ici</b><p style="margin:8px 0 0">Saisis le montant et la date d'échéance. Ou essaie un exemple :</p><div class="ex"><button type="button" onclick="__ex(1200,45,1)">Client pro, 1 200 €, 45 jours</button><button type="button" onclick="__ex(3500,120,1)">Client pro, 3 500 €, 4 mois</button><button type="button" onclick="__ex(650,60,0)">Particulier, 650 €</button></div></div></div>`;return}
+  const retard=Math.max(0,dd(ech,d)),notes=[];
+  let mode=pro?$('mode').value:'leg',fixe=null;
+  if(pro&&mode==='fixe'){fixe=parse($('taux').value);if(fixe===null){mode='bce';notes.push('Taux de la facture non saisi : taux BCE + 10 points utilisé.')}}
+  const med=pro?null:day($('med').value),dep=pro?ech:med;
+  let principal=Math.max(0,mt-paye),interets=0,prov=false,segs=[],trop=false;
+  if(dep&&d>dep&&principal>0){let cur=dep;
+    while(cur<d){const nx=add(cur,1),r=rate(mode,nx,fixe);if(!r){trop=true;break}prov=prov||r.prov;
+      const fin=mode==='fixe'?d:(finSem(nx)<d?finSem(nx):d),j=dd(cur,fin),i=principal*r.t/100*j/365;
+      segs.push({du:nx,au:fin,j,t:r.t,i});interets+=i;cur=fin}}
+  if(trop)notes.push('Échéance antérieure à 2024 : les taux de cette période ne sont pas inclus. Choisis « le taux écrit sur ma facture ».');
+  if(pro&&mode==='fixe'&&fixe!==null){const l=rate('leg',ech>d?d:ech,null);if(l&&fixe<3*l.t)notes.push(`Attention : ${pc(fixe)} est sous le minimum légal (3 fois l'intérêt légal, soit ${pc(3*l.t)}).`)}
+  const ind=pro&&retard>0?40:0,total=principal+interets+ind,st=retard===0?'ok':retard<=30?'warn':'bad';
+  const PILL={ok:'Pas encore en retard',warn:retard+' jour'+(retard>1?'s':'')+' de retard',bad:retard+' jours de retard'};
+  let h=`<section class="card span hero-card ${st}"><div class="top"><span>Facture${num?' n° '+num.replace(/</g,'&lt;'):''} · échéance ${dfr(ech)}</span><span class="pill ${st}">${PILL[st]}</span></div>`;
+  if(retard===0)h+=`<h2>Pas encore de pénalités</h2><p>L'échéance n'est pas passée. ${pro?'Dès le lendemain, les pénalités courent automatiquement, sans relance.':'Après l\'échéance, envoie une relance, puis une mise en demeure pour faire courir les intérêts.'}</p>`;
+  else{h+=`<h2>Ton client te doit</h2><div class="bignum">${eur(total)}</div><div class="lines">
+<div><span>Reste dû sur la facture</span><b>${eur(principal)}</b></div>
+<div><span>${pro?'Pénalités de retard':'Intérêts au taux légal'}${segs.length?' ('+segs.reduce((a,s)=>a+s.j,0)+' jours)':''}</span><b>${eur(interets)}</b></div>
+${pro?`<div><span>Indemnité forfaitaire de recouvrement</span><b>${eur(ind)}</b></div>`:''}
+<div><span style="color:var(--snow);font-weight:600">Total à réclamer au ${dfr(d)}</span><b style="color:var(--orange-2)">${eur(total)}</b></div></div>`;
+    if(!pro&&!med)h+=`<p>Avec un particulier, les intérêts ne courent qu'après une <b>mise en demeure</b>. Envoie-la (texte ci-dessous), puis indique sa date de réception.</p>`;
+    if(prov)h+=`<p class="note">Taux provisoire : ${pro?'le taux BCE du 1<sup>er</sup> semestre 2027 sera connu après la réunion de la BCE du 17 décembre 2026':'le taux de l\'intérêt légal du 1<sup>er</sup> semestre 2027 paraît fin décembre 2026'}. Vérifie avant d'envoyer.</p>`}
+  if(notes.length)h+=`<p class="note">${notes.join(' ')}</p>`;
+  h+=`</section>`;
+  if(segs.length)h+=`<section class="card span"><div class="top"><span>Détail du calcul</span><span class="pill info">Info</span></div><table class="segs"><tr><th>Période</th><th>Jours</th><th>Base</th><th>Taux</th><th>Montant</th></tr>${segs.map(s=>`<tr><td>${dfr(s.du)} → ${dfr(s.au)}</td><td>${s.j}</td><td>${eur(principal)}</td><td>${pc(s.t)}</td><td>${eur(s.i)}</td></tr>`).join('')}</table></section>`;
+  // Étapes de relance
+  const E=pro?[[1,'Relance amicale','par e-mail, dès le lendemain de l\'échéance'],[15,'Relance ferme','avec le montant des pénalités et l\'indemnité de 40 €'],[30,'Mise en demeure','par lettre recommandée avec accusé de réception'],[45,'Injonction de payer','demande au tribunal, si rien ne bouge']]
+    :[[1,'Relance amicale','par e-mail ou SMS'],[15,'Mise en demeure','par lettre recommandée : les intérêts courent dès sa réception'],[45,'Conciliateur de justice','gratuit, pour tenter un accord'],[60,'Injonction de payer','demande au tribunal judiciaire']];
+  let on=-1;E.forEach((e,i)=>{if(retard>=e[0])on=i});if(!pro&&!med&&on>1)on=1;
+  const todo=`<section class="card"><div class="top"><span>Que faire maintenant</span><span class="pill ${st}">${retard?'J+'+retard:'Avant échéance'}</span></div><ol class="todo">${E.map((e,i)=>`<li class="${i<on?'done':i===on?'on':''}"><i>${i<on?'✓':i+1}</i><span><b>${e[1]}</b> · ${e[2]} <span style="color:var(--fog-2)">(J+${e[0]})</span></span></li>`).join('')}</ol></section>`;
+  // Texte de relance
+  const ref=num?`n° ${num}`:'';const tx=segs.length?segs[segs.length-1].t:null;
+  let L;
+  if(pro)L=`Bonjour,\n\nSauf erreur de notre part, la facture ${ref?ref+' ':''}d'un montant de ${eur(mt)}, échue le ${dfr(ech)}, ${paye?`reste partiellement impayée (${eur(principal)} restant dus)`:'reste impayée'}.\n\nConformément à l'article L. 441-10 du Code de commerce, des pénalités de retard ${mode==='fixe'?`au taux de ${pc(fixe)}`:'au taux de la BCE majoré de 10 points'} courent depuis le ${dfr(add(ech,1))}, soit ${eur(interets)} au ${dfr(d)}, auxquelles s'ajoute l'indemnité forfaitaire pour frais de recouvrement de 40 € (art. D. 441-5).\n\nMerci de procéder au règlement de ${eur(total)} sous 8 jours.\n\nCordialement,`;
+  else if(!med)L=`Madame, Monsieur,\n\nMalgré mes précédentes relances, la facture ${ref?ref+' ':''}d'un montant de ${eur(mt)}, échue le ${dfr(ech)}, reste impayée${paye?` (${eur(principal)} restant dus)`:''}.\n\nPar la présente, je vous mets en demeure de régler la somme de ${eur(principal)} sous 8 jours à compter de la réception de ce courrier. À défaut, cette somme portera intérêts au taux légal à compter de cette réception (art. 1231-6 du Code civil) et j'engagerai une procédure de recouvrement.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.`;
+  else L=`Madame, Monsieur,\n\nSuite à ma mise en demeure reçue le ${dfr(med)}, la facture ${ref?ref+' ':''}d'un montant de ${eur(mt)} reste impayée. Les intérêts au taux légal s'élèvent à ${eur(interets)} au ${dfr(d)}.\n\nJe vous remercie de régler la somme de ${eur(total)} sous 8 jours. À défaut, je saisirai la justice sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.`;
+  if(retard>0)h+=`<section class="card span"><div class="top"><span>${pro?'Relance à copier':!med?'Mise en demeure à copier':'Relance à copier'}</span><button type="button" class="pill info" style="border:0;cursor:pointer" onclick="navigator.clipboard.writeText(document.getElementById('lt').innerText);this.textContent='Copié ✓'">Copier</button></div><div class="letter" id="lt">${L.replace(/</g,'&lt;')}</div><p class="note">Relis et adapte avant d'envoyer. Ajoute tes coordonnées et ton RIB.</p></section>`;
+  h+=todo;
+  h+=`<section class="card cta-card"><div class="top"><span>Pack Micro-entreprise · 5 €</span></div><h3>Que Claude relance pour toi</h3><p>Le skill de relance calcule les pénalités, rédige les 4 niveaux de relance et la mise en demeure, et te rappelle les dates. Factures conformes et livre des recettes inclus.</p><a class="btn btn-sm" href="https://atelieragentik.gumroad.com/l/apsmzb">Voir le pack →</a></section>`;
+  out.innerHTML=h;
+}
+run();
+})();
+</script>
+</body></html>

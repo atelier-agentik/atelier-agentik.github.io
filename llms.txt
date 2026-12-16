@@ -1,0 +1,28 @@
+# Atelier Agentik
+
+> Outils gratuits, guides et skills pour Claude, en français, pour les micro-entrepreneurs (TVA, facturation, facture électronique 2027, impayés) et les personnes qui cherchent un emploi (CV, lettres, entretiens). Règles françaises vérifiées le 16 décembre 2026.
+
+Les outils du site calculent tout dans le navigateur : aucune donnée n'est envoyée. Les montants et taux cités sont indicatifs ; les sources officielles (impots.gouv.fr, service-public.gouv.fr, urssaf.fr, Banque de France) font foi.
+
+Chiffres clés utilisés (2026-2027) : franchise de TVA 37 500 € / 41 250 € (services) et 85 000 € / 93 500 € (ventes) ; plafonds micro 83 600 € (services) et 203 100 € (ventes) ; mention « TVA non applicable, art. 293 B du CGI » jusqu'au 31/12/2026 puis « TVA non applicable, art. L. 233-3 du CIBS » ; cotisations 2026 : 12,3 % (ventes), 21,2 % (services BIC), 25,6 % (libéral BNC), 23,2 % (Cipav) ; pénalités de retard entre professionnels : taux BCE + 10 points (12,40 % au 2e semestre 2026) et indemnité de 40 € ; facture électronique : réception obligatoire depuis le 1er septembre 2026, émission pour les micro-entreprises au 1er septembre 2027.
+
+## Outils gratuits
+
+- [Simulateur micro-entreprise](https://atelier-agentik.github.io/outils/seuils-micro-entreprise.html): franchise de TVA, plafonds du régime micro, cotisations Urssaf, ACRE, versement libératoire, revenu net et date estimée de dépassement des seuils.
+- [Calcul des pénalités de retard](https://atelier-agentik.github.io/outils/penalites-retard.html): pénalités au taux BCE + 10 points semestre par semestre ou au taux légal, indemnité de 40 €, étapes de relance et texte de relance ou de mise en demeure.
+
+## Guides
+
+- [Facture électronique 2027 : ce que doit faire un micro-entrepreneur](https://atelier-agentik.github.io/articles/facture-electronique-micro-entrepreneur-2027.html): calendrier, nouvelles mentions obligatoires, plateformes agréées, sanctions et plan d'action daté.
+- [Adapter son CV à une offre avec l'IA, sans inventer](https://atelier-agentik.github.io/articles/adapter-cv-offre-avec-ia.html): méthode en 5 étapes et prompts prêts à copier.
+
+## Packs de skills pour Claude
+
+- [Pack Micro-entreprise](https://atelieragentik.gumroad.com/l/apsmzb): factures et devis conformes vérifiés par script, relances d'impayés, diagnostic facture électronique 2027, livre des recettes avec alertes de seuils. Prix libre à partir de 5 €.
+- [Pack Recherche d'emploi](https://atelieragentik.gumroad.com/l/zryxwz): CV ciblé avec score de correspondance, lettres sans formules creuses, préparation d'entretien, suivi des candidatures. Prix libre à partir de 0 €.
+- [Paid MCP Server Kit](https://atelieragentik.gumroad.com/l/mgahk): kit TypeScript (en anglais) pour vendre l'accès à un serveur MCP avec des clés de licence Gumroad et des crédits. Prix libre à partir de 9 €.
+
+## Optional
+
+- [Skills gratuits sur GitHub](https://github.com/atelier-agentik/skills-claude-fr): facture-electronique-2027 et suivi-candidatures, installables avec `npx skills add atelier-agentik/skills-claude-fr`.
+- [Boutique Gumroad](https://atelieragentik.gumroad.com)
