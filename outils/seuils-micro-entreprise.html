@@ -2,64 +2,107 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulateur gratuit : seuils de TVA et plafonds micro-entreprise 2026</title>
 <meta name="description" content="Vérifie en 30 secondes si tu restes en franchise de TVA, si tu dépasses les plafonds du régime micro, et quelle mention de TVA mettre sur tes factures. Gratuit, sans inscription, rien n'est envoyé.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/logo.png">
 <meta property="og:title" content="Simulateur gratuit : seuils de TVA et plafonds micro-entreprise">
 <meta property="og:image" content="https://atelier-agentik.github.io/img/pack-a.png">
 <style>
-form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;font:16px/1.5 system-ui,sans-serif;display:grid;gap:16px}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
-legend{font-weight:600;margin-bottom:6px}
-label{display:grid;gap:4px;font-size:15px;color:var(--muted)}
-input{font:17px system-ui,sans-serif;padding:10px 12px;border:1px solid #d6ccbb;border-radius:8px;background:#fff;width:100%}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.row2{grid-template-columns:1fr}}
-.radios{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink)}
-.radios label{display:flex;gap:6px;align-items:center;color:var(--ink)}
-.radios input{width:auto}
-#out{margin-top:26px;display:grid;gap:14px;font:16px/1.55 system-ui,sans-serif}
-.res{border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--card)}
-.res b.t{display:block;font-size:17px;margin-bottom:4px}
-.ok{border-left:6px solid #2f7a4f}.warn{border-left:6px solid #c98a1b}.bad{border-left:6px solid #b3412e}.info{border-left:6px solid #5a4a8a}
-.bar{height:8px;background:#efe8dc;border-radius:6px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#8a5a2b}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6);align-items:start;margin-top:var(--s6)}
+@media(max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--s5)}
+form.panel{display:grid;gap:var(--s5);position:sticky;top:84px}
+@media(max-width:900px){form.panel{position:static}}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:var(--s3);min-width:0}
+legend{font-weight:650;font-size:15px;margin-bottom:var(--s2);padding:0}
+.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:8px;vertical-align:1px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border-radius:7px;font-size:14px;font-weight:550;color:var(--ink-2);cursor:pointer;line-height:1.25}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(22,22,29,.12)}
+.seg label:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:1px}
+.field{display:grid;gap:6px;font-size:14px;font-weight:550;color:var(--ink-2)}
+.field .hint{font-weight:400;color:var(--muted);font-size:13px}
+.input{position:relative}
+.input input{width:100%;font:500 17px var(--font);font-variant-numeric:tabular-nums;color:var(--ink);padding:11px 40px 11px 14px;min-height:48px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.input input[type=date]{padding-right:14px}
+.input input:hover{border-color:#b9b2a2}
+.input input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,107,53,.22)}
+.input .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--s3)}
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s4);margin:0}
+#out{display:grid;gap:var(--s4)}
+.empty{display:grid;gap:6px;place-items:center;text-align:center;min-height:260px;padding:var(--s6);border:1.5px dashed var(--line-strong);border-radius:var(--radius);color:var(--muted);font-size:15px}
+.empty b{color:var(--ink);font-size:17px}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--s4) var(--s5);font-size:15.5px;line-height:1.6;color:var(--ink-2);border-top:4px solid var(--line-strong)}
+.res.ok{border-top-color:var(--ok)}.res.warn{border-top-color:#d99a1c}.res.bad{border-top-color:var(--bad)}.res.info{border-top-color:var(--info)}
+.res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);margin-bottom:6px}
+.res h3{margin:0;font-size:17px;line-height:1.35}
+.pill{flex:none;font-size:12px;font-weight:650;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.info{background:var(--info-bg);color:var(--info)}
+.res code{display:inline-block;margin:6px 0;font-size:14.5px;padding:6px 10px;background:var(--surface-2);color:var(--ink)}
+.bar{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;margin-top:var(--s3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.bar i.warn{background:#d99a1c}.bar i.bad{background:var(--bad)}
+.bar-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .small{font-size:13px;color:var(--muted)}
+.rules{margin-top:var(--s8)}
+.rules ul{padding-left:1.2em;color:var(--ink-2)}.rules li{margin-bottom:var(--s2)}
 </style>
-</head><body>
-<header><img src="../img/logo.png" alt=""><a href="../">Atelier Agentik</a></header>
-<main>
-<h1>Seuils de TVA et plafonds micro-entreprise : le simulateur</h1>
-<div class="meta">Gratuit · sans inscription · tes chiffres restent dans ton navigateur, rien n'est envoyé</div>
-<p>Indique ton chiffre d'affaires et tu sauras tout de suite si tu restes en <b>franchise de TVA</b>, si tu approches des <b>plafonds du régime micro</b>, et quelle <b>mention de TVA</b> mettre sur tes factures.</p>
+</head><body><a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="32" height="32">Atelier Agentik</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="../outils/seuils-micro-entreprise.html" aria-current="page">Simulateur</a>
+<a href="../#articles">Guides</a>
+<a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits</a>
+<a class="btn btn-primary" href="../#packs">Les packs</a>
+</nav></div></header>
+<main id="contenu"><div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">/</span>Outils<span aria-hidden="true">/</span>Simulateur TVA et plafonds</nav>
+<div class="eyebrow">Outil gratuit · micro-entreprise</div>
+<h1>Seuils de TVA et plafonds micro&#8209;entreprise</h1>
+<p class="lead">Saisis ton chiffre d'affaires : tu vois tout de suite si tu restes en franchise de TVA, où tu en es des plafonds du régime micro et quelle mention écrire sur tes factures.</p>
 
-<form id="f" onsubmit="return false">
-<fieldset><legend>Ton activité</legend>
-<div class="radios">
-<label><input type="radio" name="act" value="service" checked> Prestations de services</label>
-<label><input type="radio" name="act" value="vente"> Vente de marchandises / hébergement</label>
-<label><input type="radio" name="act" value="mixte"> Les deux (mixte)</label>
+<div class="tool">
+<form id="f" class="panel" onsubmit="return false" aria-label="Tes chiffres">
+<fieldset><legend><span class="step">1</span>Ton activité</legend>
+<div class="seg" role="radiogroup">
+<label><input type="radio" name="act" value="service" checked>Services</label>
+<label><input type="radio" name="act" value="vente">Ventes / hébergement</label>
+<label><input type="radio" name="act" value="mixte">Les deux</label>
 </div></fieldset>
-<fieldset><legend>Chiffre d'affaires de l'année dernière (N-1)</legend>
-<div class="row2"><label>Total encaissé (€)<input id="n1t" inputmode="decimal" placeholder="ex. 30000"></label>
-<label id="n1sl">Dont prestations de services (€)<input id="n1s" inputmode="decimal" placeholder="ex. 30000"></label></div>
+<fieldset><legend><span class="step">2</span>L'année dernière (N-1)</legend>
+<div class="row2">
+<label class="field">Chiffre d'affaires total<span class="input"><input id="n1t" inputmode="decimal" autocomplete="off" placeholder="30 000"><span class="unit">€</span></span></label>
+<label class="field" id="n1sl">Dont services<span class="input"><input id="n1s" inputmode="decimal" autocomplete="off" placeholder="20 000"><span class="unit">€</span></span></label>
+</div></fieldset>
+<fieldset><legend><span class="step">3</span>Cette année (N), depuis le 1<sup>er</sup> janvier</legend>
+<div class="row2">
+<label class="field">Chiffre d'affaires encaissé<span class="input"><input id="nt" inputmode="decimal" autocomplete="off" placeholder="12 000"><span class="unit">€</span></span></label>
+<label class="field" id="nsl">Dont services<span class="input"><input id="ns" inputmode="decimal" autocomplete="off" placeholder="8 000"><span class="unit">€</span></span></label>
+</div>
+<label class="field">Date du calcul<span class="hint">Change-la pour simuler une date future.</span><span class="input"><input id="d" type="date"></span></label>
 </fieldset>
-<fieldset><legend>Chiffre d'affaires de cette année, depuis le 1<sup>er</sup> janvier (N)</legend>
-<div class="row2"><label>Total encaissé à ce jour (€)<input id="nt" inputmode="decimal" placeholder="ex. 12000"></label>
-<label id="nsl">Dont prestations de services (€)<input id="ns" inputmode="decimal" placeholder="ex. 12000"></label></div>
-<label>Date d'aujourd'hui<input id="d" type="date"></label>
-</fieldset>
+<p class="privacy"><span aria-hidden="true">🔒</span><span>Rien n'est envoyé ni enregistré : le calcul se fait uniquement sur ton appareil.</span></p>
 </form>
 
+<div>
 <div id="out" aria-live="polite"></div>
+<div class="box cta"><strong>Ne plus jamais y penser</strong>
+Le <a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a> apprend à Claude à tenir ton livre des recettes, à t'alerter avant ces seuils et à produire des factures conformes, avec la bonne mention de TVA selon la date. Le diagnostic « facture électronique 2027 » est <a href="https://github.com/atelier-agentik/skills-claude-fr">gratuit</a>.<br>
+<a class="btn btn-primary" href="https://atelieragentik.gumroad.com/l/apsmzb">Voir le pack, 5 €</a></div>
+</div>
+</div>
 
-<div class="box"><strong>Pour ne plus jamais y penser</strong>
-Le <a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a> (5 €) apprend à Claude à tenir ton livre des recettes, à t'alerter avant ces seuils, et à faire des factures conformes (avec la bonne mention de TVA selon la date). Le diagnostic « facture électronique 2027 » est <a href="https://github.com/atelier-agentik/skills-claude-fr">gratuit ici</a>.</div>
-
+<section class="rules" style="max-width:760px">
 <h2>Les règles utilisées</h2>
-<table>
-<tr><th></th><th>Services</th><th>Ventes / hébergement</th></tr>
-<tr><td>Franchise de TVA, seuil de base (apprécié sur N-1)</td><td>37 500 €</td><td>85 000 €</td></tr>
-<tr><td>Franchise de TVA, seuil majoré (apprécié sur N)</td><td>41 250 €</td><td>93 500 €</td></tr>
-<tr><td>Plafond du régime micro (2026-2028)</td><td>83 600 €</td><td>203 100 €</td></tr>
-</table>
+<div class="table-wrap"><table>
+<tr><th>Seuil</th><th class="num">Services</th><th class="num">Ventes / hébergement</th></tr>
+<tr><td>Franchise de TVA, seuil de base (apprécié sur N-1)</td><td class="num">37 500 €</td><td class="num">85 000 €</td></tr>
+<tr><td>Franchise de TVA, seuil majoré (apprécié sur N)</td><td class="num">41 250 €</td><td class="num">93 500 €</td></tr>
+<tr><td>Plafond du régime micro (2026-2028)</td><td class="num">83 600 €</td><td class="num">203 100 €</td></tr>
+</table></div>
 <ul>
 <li><b>Franchise de TVA</b> : tu en bénéficies en N si ton CA N-1 ne dépasse pas le seuil de base. Si ton CA N dépasse le seuil de base sans dépasser le seuil majoré, tu restes en franchise jusqu'au 31 décembre et tu deviens redevable au 1<sup>er</sup> janvier suivant. Si tu dépasses le seuil majoré, la TVA est due dès la date du dépassement.</li>
 <li><b>Activité mixte</b> : le total ne doit pas dépasser le seuil des ventes, et la part de services celui des services.</li>
@@ -67,9 +110,27 @@ Le <a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</
 <li>Cas particuliers non couverts ici : avocats, auteurs et artistes-interprètes (seuils spécifiques), début d'activité en cours d'année (prorata), DOM.</li>
 </ul>
 <p class="small">Règles à jour au 16 décembre 2026 (sources : service-public.gouv.fr, impots.gouv.fr). Ce simulateur donne une indication et ne remplace pas l'avis d'un professionnel. Vérifie toujours les sources officielles.</p>
-</main>
-<footer>© 2026 Atelier Agentik · <a href="../">Accueil</a> · <a href="https://atelieragentik.gumroad.com">La boutique</a></footer>
-<script>
+</section>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="32" height="32">Atelier Agentik</a>
+<p>Des skills et des guides en français pour que ton assistant IA t'aide vraiment. Sans pub, sans traceur.</p></div>
+<div><h4>Ressources</h4><ul>
+<li><a href="../outils/seuils-micro-entreprise.html">Simulateur TVA et plafonds</a></li>
+<li><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Facture électronique 2027</a></li>
+<li><a href="../articles/adapter-cv-offre-avec-ia.html">Adapter son CV avec l'IA</a></li>
+<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits (GitHub)</a></li></ul></div>
+<div><h4>Packs</h4><ul>
+<li><a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/mgahk">Paid MCP Server Kit</a></li>
+<li><a href="https://atelieragentik.gumroad.com">Toute la boutique</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:32px"><small>© 2026 Atelier Agentik · Contenus indicatifs, vérifie toujours les sources officielles.</small></div>
+</footer>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}))</script>
+<script>const EMPTY='<div class="empty"><b>Tes résultats s\'afficheront ici</b><span>Saisis au moins un chiffre d\'affaires à gauche. Le calcul est instantané et se fait uniquement dans ton navigateur.</span></div>';
+
 const S={franchise:{service:{base:37500,maj:41250},vente:{base:85000,maj:93500}},micro:{service:83600,vente:203100}};
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>=0?n:null};
@@ -78,13 +139,14 @@ $('d').valueAsDate=new Date();
 function act(){return document.querySelector('input[name=act]:checked').value}
 function syncFields(){const a=act();$('n1sl').style.display=$('nsl').style.display=a==='mixte'?'':'none'}
 function parts(t,s,a){if(a==='service')return{tot:t,svc:t};if(a==='vente')return{tot:t,svc:0};return{tot:t,svc:s??0}}
-function card(cls,title,body,pct){return `<div class="res ${cls}"><b class="t">${title}</b>${body}${pct!=null?`<div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}</div>`}
+const PILL={ok:'OK',warn:'À surveiller',bad:'Action requise',info:'Info'};
+function card(cls,title,body,pct){title=title.replace(/\s*[✅⚠️❌]+\uFE0F?\s*$/u,'');return `<section class="res ${cls}"><div class="res-head"><h3>${title}</h3><span class="pill ${cls}">${PILL[cls]}</span></div><div class="res-body">${body}</div>${pct!=null?`<div class="bar" role="img" aria-label="${Math.round(pct)} % du seuil"><i class="${cls}" style="width:${Math.min(100,pct)}%"></i></div><div class="bar-legend"><span>0 €</span><span>${Math.round(pct)} % du seuil de base</span></div>`:''}</section>`}
 function run(){
   syncFields();
   const a=act(), n1t=num($('n1t').value), nt=num($('nt').value);
   const out=[];
   const d=$('d').value?new Date($('d').value+'T12:00:00'):new Date();
-  if(nt===null&&n1t===null){$('out').innerHTML='';return}
+  if(nt===null&&n1t===null){$('out').innerHTML=EMPTY;return}
   const N1=n1t!==null?parts(n1t,num($('n1s').value),a):null;
   const N=nt!==null?parts(nt,num($('ns').value),a):null;
   const checks=[];
@@ -130,5 +192,6 @@ function run(){
 }
 document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',run));
 syncFields();
-</script>
+
+run();</script>
 </body></html>
