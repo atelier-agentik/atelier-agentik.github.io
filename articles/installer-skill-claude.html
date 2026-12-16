@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installer un skill dans Claude : le guide pas à pas en français</title>
+<meta name="description" content="Ce qu'est un skill pour Claude, comment l'activer et l'importer sur claude.ai ou dans Claude Code, comment l'utiliser et créer le tien. Avec le dépannage des erreurs fréquentes et des skills gratuits en français.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="Installer un skill dans Claude : le guide pas à pas en français">
+<meta property="og:description" content="Ce qu'est un skill pour Claude, comment l'activer et l'importer sur claude.ai ou dans Claude Code, comment l'utiliser et créer le tien. Avec le dépannage des erreurs fréquentes et des skills gratuits en français.">
+<meta property="og:image" content="https://atelier-agentik.github.io/img/cover-skill-claude.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Atelier Agentik">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://atelier-agentik.github.io/articles/installer-skill-claude.html">
+<meta property="og:url" content="https://atelier-agentik.github.io/articles/installer-skill-claude.html">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/logo.png">
+<script>document.documentElement.classList.add('js')</script>
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://atelier-agentik.github.io/articles/installer-skill-claude.html#article","headline":"Installer un skill dans Claude : le guide pas à pas","description":"Ce qu'est un skill pour Claude, comment l'activer et l'importer sur claude.ai ou dans Claude Code, comment l'utiliser et créer le tien. Avec le dépannage des erreurs fréquentes et des skills gratuits en français.","image":"https://atelier-agentik.github.io/img/cover-skill-claude.png","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"fr-FR","mainEntityOfPage":"https://atelier-agentik.github.io/articles/installer-skill-claude.html","author":{"@id":"https://atelier-agentik.github.io/#org"},"publisher":{"@id":"https://atelier-agentik.github.io/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://atelier-agentik.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://atelier-agentik.github.io/#guides"},{"@type":"ListItem","position":3,"name":"Installer un skill dans Claude : le guide pas à pas"}]},{"@type":"Organization","@id":"https://atelier-agentik.github.io/#org","name":"Atelier Agentik","url":"https://atelier-agentik.github.io/","logo":{"@type":"ImageObject","url":"https://atelier-agentik.github.io/img/logo.png"},"description":"Skills pour Claude, guides et outils gratuits en français pour micro-entrepreneurs et chercheurs d'emploi.","sameAs":["https://github.com/atelier-agentik","https://atelieragentik.gumroad.com"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les skills sont-ils gratuits ?","acceptedAnswer":{"@type":"Answer","text":"La fonction est incluse dans toutes les offres de Claude, y compris l'offre gratuite. Les skills eux-mêmes peuvent être gratuits ou payants, selon qui les publie."}},{"@type":"Question","name":"Un skill marche-t-il avec un autre assistant que Claude ?","acceptedAnswer":{"@type":"Answer","text":"Le format SKILL.md est un standard ouvert, repris par plusieurs outils pour développeurs. Avec un assistant qui ne sait pas l'installer, tu peux coller le contenu du fichier dans ses instructions personnalisées : les règles restent utiles, mais les scripts ne tournent pas."}},{"@type":"Question","name":"Un skill a-t-il accès à mes données ?","acceptedAnswer":{"@type":"Answer","text":"Il travaille dans ton compte Claude, avec ce que tu donnes dans la conversation. Il ne voit pas tes autres conversations. C'est pour ça qu'il faut lire un skill avant de l'installer, comme on vérifie une application."}},{"@type":"Question","name":"Quelle différence entre un skill et un plugin ?","acceptedAnswer":{"@type":"Answer","text":"Un plugin est un paquet qui peut regrouper des skills, des commandes et des branchements vers des outils. Un skill seul s'importe de la même façon, depuis le menu Plugins."}}]}]}</script>
+</head><body><a class="skip" href="#contenu">Aller au contenu</a>
+<div class="nav-shell"><nav class="nav" aria-label="Navigation principale">
+<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<ul><li><a href="../#outils">Outils</a></li><li><a href="../#guides" aria-current="page">Guides</a></li><li><a href="../#packs">Packs</a></li><li><a href="../#faq">FAQ</a></li></ul>
+<a class="btn btn-orange btn-sm" href="../#packs">Voir les packs</a>
+</nav></div>
+<main id="contenu">
+<header class="article-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span><a href="../#guides">Guides</a><span>/</span>Claude</nav>
+<h1 class="display h-l">Installer un skill dans Claude : <span class="serif o">le guide pas à pas</span></h1>
+<div class="article-meta"><span>Publié le 16 décembre 2026</span><span>7 minutes de lecture</span><span>Par Atelier Agentik</span></div>
+<div class="article-cover"><img src="../img/art-skill-claude.png" alt="" width="1200" height="630"></div>
+</div></header>
+<div class="reading"><div class="reading-grid">
+<nav class="toc" aria-label="Sommaire"><strong>Sommaire</strong><ol><li><a href="#un-skill-c-est-quoi">Un skill, c'est quoi ?</a></li><li><a href="#ce-qu-il-te-faut">Ce qu'il te faut</a></li><li><a href="#installer-un-skill-sur-claude-ai">Installer un skill sur claude.ai</a></li><li><a href="#l-utiliser-au-quotidien">L'utiliser au quotidien</a></li><li><a href="#dans-claude-code">Dans Claude Code</a></li><li><a href="#creer-ton-propre-skill">Créer ton propre skill</a></li><li><a href="#securite-n-installe-que-des-skills-de-confiance">Sécurité : n'installe que des skills de confiance</a></li><li><a href="#ca-ne-marche-pas">Ça ne marche pas ?</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ol></nav>
+<article class="prose">
+<p class="lede">Les skills sont l'une des fonctions les plus utiles de Claude, et l'une des moins connues. Un skill transforme ton assistant en spécialiste d'une tâche précise : faire une facture conforme, préparer un entretien, appliquer la charte graphique de ton entreprise. Voici comment ça marche et comment en installer un en quelques minutes, sans être développeur.</p>
+
+<div class="callout key"><strong>En bref</strong>
+Active l'exécution de code dans les paramètres de Claude, puis importe le fichier .zip du skill depuis le menu <b>Plugins</b> (ou <b>Personnaliser → Skills</b> sur l'ancienne interface). Ensuite, parle normalement : Claude utilise le skill tout seul quand ta demande correspond.</div>
+
+<h2 id="un-skill-c-est-quoi">Un skill, c'est quoi ?</h2>
+<p>Un skill est un dossier qui contient un fichier <code>SKILL.md</code> : des instructions, et surtout une courte description qui dit <i>quand</i> l'utiliser. Il peut aussi contenir des fiches de référence (règles, modèles) et des scripts qui font des calculs exacts.</p>
+<p>Claude ne lit d'abord que la description de chaque skill installé. Quand ta demande correspond, il charge le reste. Tu peux donc en installer plusieurs sans encombrer tes conversations.</p>
+<div class="table-wrap"><table>
+<tr><th>Outil</th><th>À quoi il sert</th></tr>
+<tr><td>Prompt</td><td>Une consigne pour une conversation. À recopier à chaque fois.</td></tr>
+<tr><td>Projet</td><td>Des documents et des instructions pour un sujet. Limité à ce projet.</td></tr>
+<tr><td>Skill</td><td>Un savoir-faire réutilisable, chargé automatiquement dans toutes tes conversations quand il est utile. Peut lancer des scripts.</td></tr>
+<tr><td>Serveur MCP</td><td>Un branchement vers un outil ou un service extérieur (agenda, base de données, logiciel).</td></tr>
+</table></div>
+<p>Le format des skills est un standard ouvert (« Agent Skills ») : un même dossier peut servir dans Claude.ai, l'application de bureau et Claude Code.</p>
+
+<h2 id="ce-qu-il-te-faut">Ce qu'il te faut</h2>
+<ul>
+<li><b>Un compte Claude</b> : les skills sont disponibles sur toutes les offres, y compris l'offre gratuite.</li>
+<li><b>L'exécution de code activée</b> : dans <b>Paramètres → Capacités</b>, active « Exécution de code et création de fichiers » (en anglais : <i>Settings → Capabilities → Code execution and file creation</i> ; sur la nouvelle présentation, l'option s'appelle « Créer et modifier des fichiers »). Les libellés peuvent varier selon la version.</li>
+<li><b>Sur une offre Team ou Enterprise</b> : c'est l'administrateur qui autorise les skills dans les paramètres de l'organisation.</li>
+<li><b>Le skill au format .zip</b> : un dossier qui porte le nom du skill, avec le fichier <code>SKILL.md</code> dedans.</li>
+</ul>
+
+<h2 id="installer-un-skill-sur-claude-ai">Installer un skill sur claude.ai</h2>
+<ol>
+<li>Dans la barre latérale, clique sur <b>Plugins</b> (ou va sur claude.ai/plugins).</li>
+<li>Clique sur <b>Ajouter</b>, puis sur <b>Importer un plugin</b> (<i>Upload plugin</i>), et choisis le fichier .zip.</li>
+<li>Le skill apparaît dans ta liste. Vérifie que son interrupteur est activé.</li>
+</ol>
+<p>Si ta barre latérale affiche encore <b>Personnaliser</b> : <b>Personnaliser → Skills</b>, clique sur <b>+</b>, puis <b>Créer un skill → Importer un skill</b>.</p>
+<p>Un skill que tu importes est <b>privé</b> : il n'est visible que dans ton compte. Il fonctionne aussi dans l'application de bureau, qui utilise le même compte.</p>
+
+<h2 id="l-utiliser-au-quotidien">L'utiliser au quotidien</h2>
+<ul>
+<li><b>Parle normalement</b> : « Fais-moi une facture pour Studio Bleu, 1 200 € ». Claude reconnaît la tâche grâce à la description du skill et le charge tout seul. Tu le vois dans la conversation, quand il lit le skill.</li>
+<li><b>Pour forcer un skill</b>, nomme-le : « Utilise le skill facture-conforme pour… ».</li>
+<li><b>Désactive</b> les skills dont tu ne te sers plus, avec leur interrupteur.</li>
+</ul>
+
+<h2 id="dans-claude-code">Dans Claude Code</h2>
+<p>Pour Claude Code, l'assistant de programmation en ligne de commande, un skill est un simple dossier :</p>
+<ul>
+<li>copie-le dans <code>~/.claude/skills/</code> pour l'avoir dans tous tes projets, ou dans <code>.claude/skills/</code> d'un projet pour ce projet seulement ;</li>
+<li>les versions récentes de Claude Code récupèrent aussi les skills activés sur claude.ai, si tu es connecté avec le même compte : la commande <code>/skills</code> les liste ;</li>
+<li>pour installer des skills publiés sur GitHub, l'outil libre <code>skills</code> fait tout en une commande, par exemple <code>npx skills add atelier-agentik/skills-claude-fr</code>.</li>
+</ul>
+
+<h2 id="creer-ton-propre-skill">Créer ton propre skill</h2>
+<p>Un skill minimal tient en un fichier. Crée un dossier <code>compte-rendu-reunion</code> avec ce <code>SKILL.md</code> dedans :</p>
+<pre>---
+name: compte-rendu-reunion
+description: Rédige le compte rendu d'une réunion à partir de notes brutes
+  ou d'une transcription. À utiliser quand l'utilisateur colle des notes de
+  réunion ou demande un compte rendu.
+---
+
+# Compte rendu de réunion
+
+1. Repère la date, les participants et l'objet de la réunion.
+2. Résume en 5 points maximum ce qui a été dit.
+3. Liste les décisions, puis les actions : qui, quoi, pour quand.
+4. Termine par les questions restées ouvertes.
+
+Ton neutre, phrases courtes, aucune information inventée.</pre>
+<p>Compresse le <b>dossier</b> (pas seulement son contenu) en .zip, puis importe-le comme plus haut. Quelques règles pour qu'il marche bien :</p>
+<ul>
+<li><b>La description est le plus important</b> : elle dit ce que fait le skill et quand l'utiliser. Trop vague, Claude ne pensera pas à s'en servir.</li>
+<li><b>Le nom</b> s'écrit en minuscules avec des tirets, et le dossier porte le même nom.</li>
+<li><b>Garde le SKILL.md court</b> : mets les longues listes de règles dans des fichiers à part (un dossier <code>references/</code>), que Claude lit seulement quand il en a besoin.</li>
+<li><b>Utilise des scripts</b> pour ce qui doit être exact (calculs, vérifications) : un script ne se trompe pas de virgule.</li>
+<li><b>Teste-le</b> avec trois ou quatre demandes réelles, et corrige la description si Claude ne le choisit pas.</li>
+</ul>
+<p>Tu peux aussi demander à Claude de l'écrire avec toi :</p>
+<div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Aide-moi à créer un skill Claude pour [la tâche]. Pose-moi d'abord des questions sur la façon dont je fais cette tâche aujourd'hui et sur les erreurs à éviter. Ensuite, rédige le fichier SKILL.md avec un nom en minuscules et une description précise de quand l'utiliser.</div></div>
+
+<h2 id="securite-n-installe-que-des-skills-de-confiance">Sécurité : n'installe que des skills de confiance</h2>
+<p>Un skill donne des instructions à Claude et peut contenir des scripts qu'il exécute. Avant d'en installer un, lis son <code>SKILL.md</code>, préfère des sources connues, et vérifie que ses scripts n'envoient pas tes données ailleurs. Les nôtres sont des scripts Python lisibles, sans dépendance et sans accès réseau.</p>
+
+<h2 id="ca-ne-marche-pas">Ça ne marche pas ?</h2>
+<ul>
+<li><b>Pas de menu pour importer</b> : active l'exécution de code dans les paramètres. Sur une offre Team ou Enterprise, demande à ton administrateur.</li>
+<li><b>Erreur à l'import</b> : le .zip doit contenir le dossier du skill avec <code>SKILL.md</code> dedans. Le nom dans le fichier doit être le même que celui du dossier, sans accents ni caractères spéciaux.</li>
+<li><b>Claude n'utilise pas le skill</b> : vérifie que son interrupteur est activé, nomme-le dans ta demande, ou rends sa description plus précise.</li>
+<li><b>Les scripts ne se lancent pas</b> : l'exécution de code est probablement désactivée.</li>
+</ul>
+
+<div class="callout sell"><strong>Des skills prêts à l'emploi, en français</strong>
+Deux skills sont <b>gratuits</b> sur GitHub : un diagnostic de la facture électronique 2027 et un suivi de candidatures (<a href="https://github.com/atelier-agentik/skills-claude-fr">atelier-agentik/skills-claude-fr</a>).<br><br>
+Les packs complets, avec fiches de référence et scripts testés : <a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a> (factures, relances, livre des recettes, 5 €) et <a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a> (CV, lettres, entretiens, prix libre dès 0 €).<br><a class="btn btn-orange btn-sm" href="../#packs">Voir les packs de skills <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+<h2 id="questions-frequentes">Questions fréquentes</h2>
+<h3>Les skills sont-ils gratuits ?</h3>
+<p>La fonction est incluse dans toutes les offres de Claude, y compris l'offre gratuite. Les skills eux-mêmes peuvent être gratuits ou payants, selon qui les publie.</p>
+<h3>Un skill marche-t-il avec un autre assistant que Claude ?</h3>
+<p>Le format <code>SKILL.md</code> est un standard ouvert, repris par plusieurs outils pour développeurs. Avec un assistant qui ne sait pas l'installer, tu peux coller le contenu du fichier dans ses instructions personnalisées : les règles restent utiles, mais les scripts ne tournent pas.</p>
+<h3>Un skill a-t-il accès à mes données ?</h3>
+<p>Il travaille dans ton compte Claude, avec ce que tu donnes dans la conversation. Il ne voit pas tes autres conversations. C'est pour ça qu'il faut lire un skill avant de l'installer, comme on vérifie une application.</p>
+<h3>Quelle différence entre un skill et un plugin ?</h3>
+<p>Un plugin est un paquet qui peut regrouper des skills, des commandes et des branchements vers des outils. Un skill seul s'importe de la même façon, depuis le menu Plugins.</p>
+
+<p><small>Article à jour au 16 décembre 2026, d'après la documentation officielle de Claude (support.claude.com). L'interface évolue souvent : si un menu a changé de nom, cherche « Skills » ou « Plugins » dans les paramètres.</small></p>
+<aside class="related" aria-label="À lire aussi"><h2>À lire aussi</h2><div class="rel-grid"><a class="rel" href="../articles/preparer-entretien-embauche-ia.html"><span class="k">Guide · Emploi</span><b>Préparer un entretien avec l'IA</b><span>Pitch, histoires STAR et simulation notée.</span></a><a class="rel" href="../articles/facture-electronique-micro-entrepreneur-2027.html"><span class="k">Guide · Micro-entreprise</span><b>Facture électronique 2027</b><span>Le calendrier, les mentions et un plan d'action daté.</span></a><a class="rel" href="../outils/generateur-facture.html"><span class="k">Outil gratuit</span><b>Générateur de facture</b><span>Une facture conforme en PDF, avec la mention de TVA 2027.</span></a></div></aside>
+</article></div></div>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<p>Des skills et des guides en français pour que ton assistant IA fasse vraiment le travail. Sans pub, sans traceur, sans inscription.</p></div>
+<div><h4>Outils gratuits</h4><ul>
+<li><a href="../outils/generateur-facture.html">Générateur de facture</a></li>
+<li><a href="../outils/seuils-micro-entreprise.html">Simulateur micro-entreprise</a></li>
+<li><a href="../outils/penalites-retard.html">Calcul des pénalités de retard</a></li>
+<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits sur GitHub</a></li></ul></div>
+<div><h4>Guides</h4><ul>
+<li><a href="../articles/mention-tva-non-applicable-cibs-2027.html">Mention TVA 2027 (CIBS)</a></li>
+<li><a href="../articles/mentions-obligatoires-facture-micro-entrepreneur-2027.html">Mentions obligatoires 2027</a></li>
+<li><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Facture électronique 2027</a></li>
+<li><a href="../articles/installer-skill-claude.html">Installer un skill dans Claude</a></li>
+<li><a href="../articles/preparer-entretien-embauche-ia.html">Préparer un entretien avec l'IA</a></li>
+<li><a href="../articles/adapter-cv-offre-avec-ia.html">Adapter son CV avec l'IA</a></li></ul></div>
+<div><h4>Packs</h4><ul>
+<li><a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/mgahk">Paid MCP Server Kit</a></li>
+<li><a href="https://atelieragentik.gumroad.com">Toute la boutique</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Atelier Agentik</span><span>Contenus indicatifs : vérifie toujours les sources officielles.</span></div>
+<div class="wordmark" aria-hidden="true">Atelier Agentik</div>
+</div></footer>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}));
+const links=[...document.querySelectorAll('.toc a')];if(links.length){const hs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const on=()=>{let i=0;hs.forEach((h,k)=>{if(h.getBoundingClientRect().top<140)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))};addEventListener('scroll',on,{passive:true});on()}})();
+</script>
+</body></html>

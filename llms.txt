@@ -8,13 +8,18 @@ Chiffres clés utilisés (2026-2027) : franchise de TVA 37 500 € / 41 250 € 
 
 ## Outils gratuits
 
+- [Générateur de facture micro-entrepreneur](https://atelier-agentik.github.io/outils/generateur-facture.html): facture conforme en PDF, mention de TVA selon la date d'émission (art. 293 B du CGI puis art. L. 233-3 du CIBS), mentions de la facture électronique, pénalités et indemnité de 40 €, contrôle du SIREN, du n° de TVA et de l'IBAN.
 - [Simulateur micro-entreprise](https://atelier-agentik.github.io/outils/seuils-micro-entreprise.html): franchise de TVA, plafonds du régime micro, cotisations Urssaf, ACRE, versement libératoire, revenu net et date estimée de dépassement des seuils.
 - [Calcul des pénalités de retard](https://atelier-agentik.github.io/outils/penalites-retard.html): pénalités au taux BCE + 10 points semestre par semestre ou au taux légal, indemnité de 40 €, étapes de relance et texte de relance ou de mise en demeure.
 
 ## Guides
 
+- [« TVA non applicable, art. L. 233-3 du CIBS » : la nouvelle mention 2027](https://atelier-agentik.github.io/articles/mention-tva-non-applicable-cibs-2027.html): quelle mention selon la date de la facture, tolérance jusqu'au 30 juin 2028, cas particuliers (devis, avoirs) et erreurs fréquentes.
+- [Mentions obligatoires d'une facture de micro-entrepreneur en 2027](https://atelier-agentik.github.io/articles/mentions-obligatoires-facture-micro-entrepreneur-2027.html): liste complète, client professionnel, nouvelles mentions de la facture électronique, numérotation, sanctions.
 - [Facture électronique 2027 : ce que doit faire un micro-entrepreneur](https://atelier-agentik.github.io/articles/facture-electronique-micro-entrepreneur-2027.html): calendrier, nouvelles mentions obligatoires, plateformes agréées, sanctions et plan d'action daté.
 - [Adapter son CV à une offre avec l'IA, sans inventer](https://atelier-agentik.github.io/articles/adapter-cv-offre-avec-ia.html): méthode en 5 étapes et prompts prêts à copier.
+- [Préparer un entretien d'embauche avec l'IA](https://atelier-agentik.github.io/articles/preparer-entretien-embauche-ia.html): décoder l'offre, pitch, histoires STAR, simulation notée, salaire, avec les prompts.
+- [Installer un skill dans Claude](https://atelier-agentik.github.io/articles/installer-skill-claude.html): activer l'exécution de code, importer un skill (.zip) sur claude.ai ou dans Claude Code, l'utiliser, créer le sien, dépannage.
 
 ## Packs de skills pour Claude
 

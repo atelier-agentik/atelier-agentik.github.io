@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Générateur de facture micro-entrepreneur gratuit : PDF conforme 2027</title>
+<meta name="description" content="Crée une facture de micro-entrepreneur conforme en PDF, gratuitement et sans inscription : mention de TVA 2027 (art. L. 233-3 du CIBS), mentions de la facture électronique, pénalités, contrôle du SIREN.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="Générateur de facture micro-entrepreneur gratuit : PDF conforme 2027">
+<meta property="og:description" content="Crée une facture de micro-entrepreneur conforme en PDF, gratuitement et sans inscription : mention de TVA 2027 (art. L. 233-3 du CIBS), mentions de la facture électronique, pénalités, contrôle du SIREN.">
+<meta property="og:image" content="https://atelier-agentik.github.io/img/og-generateur-facture.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Atelier Agentik">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://atelier-agentik.github.io/outils/generateur-facture.html">
+<meta property="og:url" content="https://atelier-agentik.github.io/outils/generateur-facture.html">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/logo.png">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.sim{display:grid;grid-template-columns:420px minmax(0,1fr);gap:22px;align-items:start;padding-bottom:110px}
+@media(max-width:980px){.sim{grid-template-columns:1fr}}
+.controls{position:sticky;top:96px;background:linear-gradient(180deg,var(--night-3),var(--night-2));border:1px solid var(--edge);border-radius:24px;padding:26px;display:grid;gap:26px}
+@media(max-width:980px){.controls{position:static}}
+.controls>*,.money,.money .box{min-width:0}
+.ctl-h{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fog-2);margin-bottom:12px}
+.ctl-h b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,107,53,.15);color:var(--orange-2);font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--night);border:1px solid var(--edge)}
+.seg label{position:relative;display:grid;place-items:center;min-height:46px;padding:4px 6px;border-radius:10px;font-size:14px;font-weight:550;color:var(--fog);cursor:pointer;text-align:center;line-height:1.2;transition:background .2s,color .2s}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--snow);color:var(--ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:2px}
+.money{display:grid;gap:10px}
+.money+.money{margin-top:16px}
+.money .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--fog)}
+.money .box{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--edge-2);padding-bottom:6px;transition:border-color .2s}
+.money .box:focus-within{border-color:var(--orange)}
+.money input[type=text]{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:var(--snow);font:700 40px/1.1 var(--display);letter-spacing:-.04em;padding:0;font-variant-numeric:tabular-nums}
+.money input[type=text]::placeholder{color:#4a4955}
+.money .box span{font:600 22px var(--display);color:var(--fog-2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--v,0%),rgba(255,255,255,.1) var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.1)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--orange)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--snow);border:4px solid var(--orange);margin-top:-8px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--snow);border:4px solid var(--orange)}
+.date{width:100%;background:var(--night);border:1px solid var(--edge-2);border-radius:12px;color:var(--snow);font:500 16px var(--sans);padding:12px 14px;min-height:48px;color-scheme:dark}
+.date:focus{outline:0;border-color:var(--orange)}
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fog-2);margin:0;padding-top:18px;border-top:1px solid var(--edge)}
+.privacy svg{width:16px;height:16px;flex:none;color:var(--mint);margin-top:2px}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.dash{grid-template-columns:1fr}}
+.card{background:var(--night-2);border:1px solid var(--edge);border-radius:24px;padding:26px;display:grid;gap:14px;align-content:start;position:relative;overflow:hidden}
+.card.span{grid-column:1/-1}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fog-2)}
+.card h2{margin:0;font:700 clamp(26px,3vw,36px)/1.08 var(--display);letter-spacing:-.04em}
+.card h3{margin:0;font:700 22px/1.15 var(--display);letter-spacing:-.03em}
+.card p{margin:0;color:var(--fog);font-size:15px;line-height:1.6}
+.card.hero-card{background:radial-gradient(500px 260px at 100% 0%,var(--glow,rgba(255,107,53,.18)),transparent 70%),var(--night-2)}
+.card.hero-card.ok{--glow:rgba(91,227,161,.16)}.card.hero-card.warn{--glow:rgba(255,192,77,.18)}.card.hero-card.bad{--glow:rgba(255,107,122,.2)}
+.bignum{font:800 clamp(44px,6vw,68px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.bignum small{font:500 16px var(--sans);letter-spacing:0;color:var(--fog);margin-left:8px}
+.gauge{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.07);margin:28px 0 30px}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--mint);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.gauge i.warn{background:linear-gradient(90deg,var(--mint),var(--amber))}.gauge i.bad{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.gauge u{position:absolute;top:-6px;bottom:-6px;width:2px;border-radius:2px;background:var(--snow);opacity:.75}
+.gauge u span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11.5px var(--mono);color:var(--fog);text-decoration:none}
+.gauge u.lo span{top:calc(100% + 6px);bottom:auto}
+.gauge u.r span{left:auto;right:-2px;transform:none}
+.lines{display:grid;gap:8px;font-size:14.5px;color:var(--fog)}
+.lines div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding-top:8px}
+.lines b{color:var(--snow);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mention{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--night);border:1px solid var(--edge-2);border-radius:14px;padding:12px 12px 12px 16px;font:14.5px/1.45 var(--mono);color:var(--peach)}
+.mention button{font:600 13px var(--sans);color:var(--snow);background:rgba(255,255,255,.07);border:1px solid var(--edge-2);border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer;flex:none}
+.mention button:hover{background:rgba(255,255,255,.14)}
+.empty{grid-column:1/-1;display:grid;place-items:center;text-align:center;gap:10px;min-height:420px;border:1.5px dashed var(--edge-2);border-radius:24px;padding:40px;color:var(--fog)}
+.empty b{font:700 26px var(--display);letter-spacing:-.03em;color:var(--snow)}
+.empty .ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.empty .ex button{font:500 14px var(--sans);color:var(--snow);background:rgba(255,255,255,.05);border:1px solid var(--edge-2);border-radius:99px;min-height:40px;padding:0 16px;cursor:pointer}
+.empty .ex button:hover{border-color:var(--orange);background:rgba(255,107,53,.1)}
+.cta-card{background:var(--orange);color:#1a0b04;border:0}
+.cta-card p{color:#3b1606}
+.cta-card .top{color:#5a2108}
+.cta-card .btn{justify-self:start;background:#160904;color:#fff}
+.rules{background:var(--paper);color:var(--ink)}
+.rules .inner{max-width:860px;margin:0 auto;padding:90px 28px 100px}
+.rules h2{font:700 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 10px}
+.rules ul{padding-left:1.2em;color:#2a2830;font-size:16.5px;line-height:1.7}
+.rules li{margin-bottom:10px}.rules li::marker{color:var(--orange)}
+.rules .small{font-size:13.5px;color:var(--ink-3)}
+.sim-hero{padding:140px 0 44px;position:relative;isolation:isolate}
+.sim-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 85% 0%,rgba(255,107,53,.22),transparent 70%)}
+.sim-hero .sub{margin-top:20px}
+.controls{max-height:calc(100vh - 116px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a3945 transparent}
+@media(max-width:980px){.controls{max-height:none;overflow:visible}}
+.select{width:100%;margin-top:12px;background:var(--night);border:1px solid var(--edge-2);border-radius:12px;color:var(--snow);font:500 15px var(--sans);padding:12px 40px 12px 14px;min-height:48px;color-scheme:dark;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a6b3' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;cursor:pointer}
+.select:focus{outline:0;border-color:var(--orange)}
+.field-lab{display:block;font-size:14px;color:var(--fog);margin:0 0 8px}
+.hint{font-size:12.5px;color:var(--fog-2);margin:8px 0 0;line-height:1.5}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--edge);cursor:pointer;font-size:14.5px;color:var(--snow)}
+.switch small{display:block;color:var(--fog-2);font-size:12.5px;margin-top:2px}
+.switch input{-webkit-appearance:none;appearance:none;flex:none;width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--snow);transition:transform .2s}
+.switch input:checked{background:var(--orange)}.switch input:checked::after{transform:translateX(18px)}
+.switch input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.n1note{font-size:14px;color:var(--fog);background:var(--night);border:1px dashed var(--edge-2);border-radius:12px;padding:12px 14px;margin:0}
+.split{display:flex;height:16px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.07);margin:6px 0 2px}
+.split i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.split i+i{box-shadow:-2px 0 0 var(--night-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--fog)}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.proj{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--fog)}
+.proj svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--orange-2)}
+.proj b{color:var(--snow);font-weight:600}
+.note{font-size:13px;color:var(--fog-2);line-height:1.55}
+.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.share button{font:600 13px var(--sans);color:var(--snow);background:rgba(255,255,255,.06);border:1px solid var(--edge-2);border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer}
+.share button:hover{background:rgba(255,255,255,.12)}
+.rules h3{font:700 24px/1.15 var(--display);letter-spacing:-.03em;margin:46px 0 4px}
+.rules h3.faq-q{font:650 18px/1.35 var(--sans);letter-spacing:0;margin:24px 0 4px;color:var(--ink)}.rules .faq-q+p{margin:0;color:#2a2830;font-size:16px;line-height:1.65}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.sim [hidden]{display:none!important}
+.to-sheet{display:none}
+@media(max-width:980px){.to-sheet{display:inline-flex}}
+#out{scroll-margin-top:90px}
+.txt{width:100%;background:var(--night);border:1px solid var(--edge-2);border-radius:12px;color:var(--snow);font:500 16px var(--sans);padding:12px 14px;min-height:48px}
+textarea.txt{min-height:74px;resize:vertical;line-height:1.45}
+.txt:focus{outline:0;border-color:var(--orange)}
+.txt[aria-invalid=true]{border-color:var(--rose)}
+.txt::placeholder{color:#5d5c68}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{margin-top:14px}.fld:first-child{margin-top:0}
+.opt{color:var(--fog-2);font-size:12.5px}
+.lines-in{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 62px 104px 40px;gap:6px;align-items:center}
+.line .txt{padding:10px 10px;font-size:15px;min-height:44px}
+.line .l-x{width:40px;height:44px;border-radius:10px;border:1px solid var(--edge-2);background:transparent;color:var(--fog);font-size:20px;cursor:pointer}
+.line .l-x:hover{border-color:var(--rose);color:var(--rose)}
+@media(max-width:440px){.line{grid-template-columns:1fr 1fr 40px}.line .l-d{grid-column:1/-1}}
+.addl{justify-self:start;font:600 14px var(--sans);color:var(--orange-2);background:transparent;border:1px dashed rgba(255,107,53,.5);border-radius:99px;min-height:40px;padding:0 16px;cursor:pointer;margin-top:4px}
+.addl:hover{background:rgba(255,107,53,.08)}
+.lines-h{display:grid;grid-template-columns:minmax(0,1fr) 62px 104px 40px;gap:6px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fog-2)}
+@media(max-width:440px){.lines-h{display:none}}
+details.more{border-top:1px solid var(--edge);padding-top:12px;margin-top:14px}
+details.more summary{cursor:pointer;font-size:14px;color:var(--fog);list-style:none;display:flex;justify-content:space-between;min-height:32px;align-items:center}
+details.more summary::after{content:"+";font-size:20px;color:var(--fog-2)}
+details.more[open] summary::after{content:"−"}
+details.more summary::-webkit-details-marker{display:none}
+.act-row{display:flex;flex-wrap:wrap;gap:10px}
+.act-row .btn{margin:0}
+.checks-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.checks-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--fog)}
+.checks-list li b{color:var(--snow);font-weight:600;display:block}
+.checks-list i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal;margin-top:1px}
+.checks-list .ok i{background:rgba(91,227,161,.16);color:var(--mint)}
+.checks-list .warn i{background:rgba(255,192,77,.16);color:var(--amber)}
+.checks-list .bad i{background:rgba(255,107,122,.18);color:#ff98a4}
+.checks-list .info i{background:rgba(143,180,255,.16);color:var(--sky)}
+.sheet{grid-column:1/-1;background:#fff;color:#16151a;border-radius:18px;padding:46px 48px 40px;font:13.5px/1.55 var(--sans);box-shadow:0 30px 80px rgba(0,0,0,.45);min-height:680px;display:flex;flex-direction:column;gap:22px;overflow-wrap:anywhere}
+.sheet .ph{color:#b3ad9f;font-style:italic}
+.sh-top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.sh-from b{font:700 18px var(--display);letter-spacing:-.02em;display:block;margin-bottom:4px}
+.sh-from,.sh-title div{color:#45434d}
+.sh-title{text-align:right;flex:none}
+.sh-title h2{margin:0 0 8px;font:700 30px/1 var(--display);letter-spacing:.08em;color:#16151a}
+.sh-title .no{font:600 14px var(--mono);color:#16151a}
+.sh-parties{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sh-parties>div{background:#faf7f1;border:1px solid #ece5d8;border-radius:12px;padding:14px 16px}
+.sh-parties small,.sh-pay small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6b6874;margin-bottom:6px}
+.sh-parties b{font-weight:650}
+.sh-lines{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sh-lines th{font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6b6874;text-align:left;padding:0 0 8px;border-bottom:2px solid #16151a}
+.sh-lines td{padding:10px 0;border-bottom:1px solid #ece5d8;vertical-align:top}
+.sh-lines th:not(:first-child),.sh-lines td:not(:first-child){text-align:right;padding-left:12px;white-space:nowrap}
+.sh-tot{margin-left:auto;width:min(100%,290px);display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.sh-tot div{display:flex;justify-content:space-between;gap:16px}
+.sh-tot .net{font:700 19px var(--display);letter-spacing:-.02em;border-top:2px solid #16151a;padding-top:9px;margin-top:4px}
+.sh-mention{font-weight:650;background:#fff4ee;border-left:3px solid #ff6b35;padding:9px 13px;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sh-pay{display:grid;grid-template-columns:1fr 1fr;gap:16px;color:#2a2830}
+.sh-pay .iban{font:500 13px var(--mono)}
+.sh-legal{font-size:11.5px;line-height:1.5;color:#45434d;border-top:1px solid #ece5d8;padding-top:12px;display:grid;gap:4px;margin-top:auto}
+.sh-notes{white-space:pre-wrap;color:#2a2830}
+@media(max-width:640px){.sheet{padding:26px 20px;font-size:12.5px;min-height:0}.sh-top{flex-direction:column}.sh-title{text-align:left}.sh-parties,.sh-pay{grid-template-columns:1fr}}
+#print-root{display:none}
+@page{size:A4;margin:14mm}
+@media print{body>*:not(#print-root){display:none!important}#print-root{display:block}body{background:#fff!important}
+#print-root .sheet{box-shadow:none;border-radius:0;padding:0;min-height:0;font-size:10.5pt}#print-root .ph{display:none}
+#print-root .sh-parties>div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://atelier-agentik.github.io/outils/generateur-facture.html#app","name":"Générateur de facture micro-entrepreneur (mentions 2027)","url":"https://atelier-agentik.github.io/outils/generateur-facture.html","description":"Crée gratuitement une facture de micro-entrepreneur conforme en PDF : mention de TVA selon la date (art. 293 B du CGI puis art. L. 233-3 du CIBS), mentions de la facture électronique, pénalités et indemnité de 40 €, contrôle du SIREN et de l'IBAN.","applicationCategory":"BusinessApplication","operatingSystem":"Tous (navigateur web)","inLanguage":"fr-FR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-16","publisher":{"@id":"https://atelier-agentik.github.io/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://atelier-agentik.github.io/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://atelier-agentik.github.io/#outils"},{"@type":"ListItem","position":3,"name":"Générateur de facture"}]},{"@type":"Organization","@id":"https://atelier-agentik.github.io/#org","name":"Atelier Agentik","url":"https://atelier-agentik.github.io/","logo":{"@type":"ImageObject","url":"https://atelier-agentik.github.io/img/logo.png"},"description":"Skills pour Claude, guides et outils gratuits en français pour micro-entrepreneurs et chercheurs d'emploi.","sameAs":["https://github.com/atelier-agentik","https://atelieragentik.gumroad.com"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Une facture en PDF est-elle encore valable en 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Une micro-entreprise peut émettre ses factures en PDF ou sur papier jusqu'au 31 août 2027. À partir du 1er septembre 2027, les factures destinées à une entreprise établie en France devront être émises au format électronique via une plateforme agréée. Pour un client particulier, la facture reste classique et seules des données de vente sont transmises (e-reporting)."}},{"@type":"Question","name":"Quelle mention de TVA mettre sur une facture de micro-entrepreneur ?","acceptedAnswer":{"@type":"Answer","text":"En franchise en base : « TVA non applicable, art. 293 B du CGI » pour une facture émise jusqu'au 31 décembre 2026, puis « TVA non applicable, art. L. 233-3 du CIBS » à partir du 1er janvier 2027. L'ancienne mention reste tolérée jusqu'au 30 juin 2028. Le générateur choisit la bonne mention selon la date d'émission."}},{"@type":"Question","name":"Comment numéroter ses factures ?","acceptedAnswer":{"@type":"Answer","text":"Avec une suite chronologique et continue, sans trou ni doublon, par exemple 2027-001, 2027-002… Une facture erronée ne se supprime pas : on l'annule par un avoir. Le bouton « Facture suivante » propose le numéro suivant."}},{"@type":"Question","name":"Mes informations sont-elles enregistrées ?","acceptedAnswer":{"@type":"Answer","text":"Non. La facture est créée dans ton navigateur et rien n'est envoyé. Si tu actives « Mémoriser mes infos », tes coordonnées sont gardées uniquement sur ton appareil (stockage local du navigateur) ; décoche l'option pour les effacer."}},{"@type":"Question","name":"Faut-il mettre des pénalités de retard pour un client particulier ?","acceptedAnswer":{"@type":"Answer","text":"Non, elles ne sont pas obligatoires, et l'indemnité de 40 € ne s'applique qu'entre professionnels. Pour un client professionnel, le taux des pénalités et l'indemnité de 40 € doivent figurer sur la facture : le générateur les ajoute."}}]}]}</script>
+</head><body><a class="skip" href="#contenu">Aller au contenu</a>
+<div class="nav-shell"><nav class="nav" aria-label="Navigation principale">
+<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<ul><li><a href="../#outils" aria-current="page">Outils</a></li><li><a href="../#guides">Guides</a></li><li><a href="../#packs">Packs</a></li><li><a href="../#faq">FAQ</a></li></ul>
+<a class="btn btn-orange btn-sm" href="../#packs">Voir les packs</a>
+</nav></div>
+<main id="contenu">
+<section class="sim-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span><a href="../#outils">Outils</a><span>/</span>Générateur de facture</nav>
+<h1 class="display h-l">Ta facture de micro-entrepreneur, <span class="serif o">conforme,</span> en PDF.</h1>
+<p class="sub">Toutes les mentions obligatoires sont ajoutées pour toi, y compris la nouvelle mention de TVA du 1<sup>er</sup> janvier 2027 et celles de la facture électronique. Gratuit, sans inscription, rien n'est envoyé.</p>
+</div></section>
+
+<div class="wrap sim">
+<form class="controls" id="f" onsubmit="return false" aria-label="Contenu de la facture">
+<div><div class="ctl-h"><b>1</b>Toi</div>
+<div class="fld"><label class="field-lab" for="v_nom">Nom et prénom</label><input class="txt" type="text" id="v_nom" placeholder="Camille Martin" autocomplete="off"></div>
+<p class="hint">La mention « EI » est ajoutée automatiquement. Immatriculation : RNE, RCS ou RM selon ton activité, rien pour une profession libérale.</p>
+<div class="fld"><label class="field-lab" for="v_adr">Adresse</label><textarea class="txt" id="v_adr" rows="2" placeholder="12 rue des Lilas, 69003 Lyon" autocomplete="off"></textarea></div>
+<div class="row2 fld"><div><label class="field-lab" for="v_siren">SIREN ou SIRET</label><input class="txt" type="text" id="v_siren" inputmode="numeric" placeholder="912 345 675" autocomplete="off"></div>
+<div><label class="field-lab" for="v_imm">Immatriculation</label><select class="select" id="v_imm" style="margin:0"><option value="">Aucune</option><option value="RNE">RNE</option><option value="RCS">RCS (commerçant)</option><option value="RM">RM (artisan)</option></select></div></div>
+<div class="fld" id="v_ville_box" hidden><label class="field-lab" for="v_ville" id="v_ville_lab">Ville du greffe</label><input class="txt" type="text" id="v_ville" placeholder="Lyon" autocomplete="off"></div>
+<div class="fld"><span class="field-lab">TVA</span><div class="seg two" role="radiogroup" aria-label="Régime de TVA">
+<label><input type="radio" name="tva" value="franchise" checked>Franchise, sans TVA</label>
+<label><input type="radio" name="tva" value="redevable">Je facture la TVA</label></div></div>
+<div class="row2 fld" id="tva_box" hidden><div><label class="field-lab" for="v_taux">Taux</label><select class="select" id="v_taux" style="margin:0"><option value="20">20 %</option><option value="10">10 %</option><option value="5.5">5,5 %</option></select></div>
+<div><label class="field-lab" for="v_tvanum">Ton n° de TVA</label><input class="txt" type="text" id="v_tvanum" placeholder="FR65912345675" autocomplete="off"></div></div>
+<div class="fld"><label class="field-lab" for="v_iban">IBAN pour le virement <span class="opt">(facultatif)</span></label><input class="txt" type="text" id="v_iban" placeholder="FR76 3000 6000 0112 3456 7890 189" autocomplete="off"></div>
+<div class="fld"><label class="field-lab" for="v_contact">E-mail ou téléphone <span class="opt">(facultatif)</span></label><input class="txt" type="text" id="v_contact" placeholder="camille@exemple.fr" autocomplete="off"></div>
+<details class="more"><summary>Assurance obligatoire (bâtiment…)</summary>
+<div class="fld"><label class="field-lab" for="v_assur">Assureur, n° de contrat, zone couverte</label><textarea class="txt" id="v_assur" rows="2" placeholder="Assureur X, contrat 123456, France métropolitaine" autocomplete="off"></textarea></div>
+</details>
+<label class="switch" style="margin-top:14px"><span>Mémoriser mes infos sur cet appareil<small>Uniquement dans ton navigateur, jamais envoyées.</small></span><input type="checkbox" id="mem"></label>
+</div>
+
+<div><div class="ctl-h"><b>2</b>Ton client</div>
+<div class="seg two" role="radiogroup" aria-label="Type de client">
+<label><input type="radio" name="cli" value="pro" checked>Entreprise</label>
+<label><input type="radio" name="cli" value="part">Particulier</label></div>
+<div class="fld"><label class="field-lab" for="c_nom">Nom ou raison sociale</label><input class="txt" type="text" id="c_nom" placeholder="Studio Bleu SAS" autocomplete="off"></div>
+<div class="fld"><label class="field-lab" for="c_adr">Adresse de facturation</label><textarea class="txt" id="c_adr" rows="2" placeholder="8 quai de Saône, 69002 Lyon" autocomplete="off"></textarea></div>
+<div class="pro-only"><div class="row2 fld"><div><label class="field-lab" for="c_siren">SIREN du client</label><input class="txt" type="text" id="c_siren" inputmode="numeric" placeholder="852 741 966" autocomplete="off"></div>
+<div><label class="field-lab" for="c_tva">N° de TVA <span class="opt">(facult.)</span></label><input class="txt" type="text" id="c_tva" placeholder="FR…" autocomplete="off"></div></div>
+<p class="hint">Le SIREN du client devient obligatoire avec la facture électronique : autant l'indiquer dès maintenant.</p></div>
+<details class="more"><summary>Adresse de livraison différente</summary>
+<div class="fld"><label class="field-lab" for="c_liv">Adresse de livraison ou d'exécution</label><textarea class="txt" id="c_liv" rows="2" placeholder="Chantier : 3 rue Neuve, 69001 Lyon" autocomplete="off"></textarea></div>
+</details>
+</div>
+
+<div><div class="ctl-h"><b>3</b>La facture</div>
+<div class="row2"><div><label class="field-lab" for="num">Numéro</label><input class="txt" type="text" id="num" placeholder="2027-001" autocomplete="off"></div>
+<div><label class="field-lab" for="d_em">Date d'émission</label><input class="date" type="date" id="d_em"></div></div>
+<div class="fld"><label class="field-lab" for="d_pr">Date de la vente ou de la prestation</label><input class="date" type="date" id="d_pr"></div>
+<div class="fld"><span class="field-lab">Tu vends</span><div class="seg" role="radiogroup" aria-label="Catégorie de l'opération">
+<label><input type="radio" name="cat" value="PS" checked>Des services</label>
+<label><input type="radio" name="cat" value="LB">Des biens</label>
+<label><input type="radio" name="cat" value="LBPS">Les deux</label></div></div>
+</div>
+
+<div><div class="ctl-h"><b>4</b>Ce que tu factures</div>
+<div class="lines-h" aria-hidden="true"><span>Désignation</span><span>Qté</span><span>Prix HT</span><span></span></div>
+<div class="lines-in" id="lines"></div>
+<button type="button" class="addl" id="addl">+ Ajouter une ligne</button>
+</div>
+
+<div><div class="ctl-h"><b>5</b>Paiement</div>
+<label class="field-lab" for="ech">Échéance</label>
+<select class="select" id="ech" style="margin:0"><option value="0">À réception</option><option value="15">15 jours</option><option value="30" selected>30 jours</option><option value="45fdm">45 jours fin de mois</option><option value="60">60 jours</option><option value="date">Date précise</option></select>
+<div class="fld" id="ech_box" hidden><label class="field-lab" for="d_ech">Date d'échéance</label><input class="date" type="date" id="d_ech"></div>
+<div class="fld"><label class="field-lab" for="notes">Note sur la facture <span class="opt">(facultatif)</span></label><textarea class="txt" id="notes" rows="2" placeholder="Merci pour votre confiance." autocomplete="off"></textarea></div>
+</div>
+<p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Rien n'est envoyé : la facture est créée sur ton appareil. Pour mémoriser tes infos, active l'option plus haut.</span></p>
+<a class="btn btn-orange btn-sm to-sheet" href="#out">Voir ma facture et la télécharger ↓</a>
+</form>
+
+<div class="dash" id="out" aria-live="polite">
+<section class="card span"><div class="top"><span>Ta facture</span><span class="pill" id="status"></span></div>
+<div class="act-row"><button class="btn btn-orange btn-sm" id="pdf" type="button">Télécharger en PDF</button><button class="btn btn-ghost btn-sm" id="next" type="button">Facture suivante</button><button class="btn btn-ghost btn-sm" id="ex" type="button">Voir un exemple</button></div>
+<p class="note" style="margin:0">Dans la fenêtre qui s'ouvre, choisis « Enregistrer au format PDF ». Sur téléphone : Partager, puis Imprimer ou Enregistrer en PDF.</p></section>
+<div class="sheet" id="sheet"></div>
+<section class="card"><div class="top"><span>Vérification</span><span class="pill info" id="score"></span></div><ul class="checks-list" id="checks"></ul></section>
+<div style="display:grid;gap:16px;align-content:start">
+<section class="card cta-card"><div class="top"><span>Pack Micro-entreprise · 5 €</span></div><h3>Que Claude fasse tes factures</h3><p>Dis « facture Studio Bleu, 1 200 € » et c'est fait : devis, acomptes, avoirs, QR code de paiement, registre sans trou de numérotation, relances d'impayés et livre des recettes.</p><a class="btn btn-sm" href="https://atelieragentik.gumroad.com/l/apsmzb">Voir le pack →</a></section>
+<section class="card"><div class="top"><span>Facture électronique</span><span class="pill warn">Sept. 2027</span></div><p id="einv">Jusqu'au 31 août 2027, une micro-entreprise peut envoyer ses factures en PDF. Ensuite, les factures à une entreprise française devront passer par une plateforme agréée.</p><a style="color:var(--peach);font-size:14.5px;font-weight:600" href="../articles/facture-electronique-micro-entrepreneur-2027.html">Ce qui change en 2027 →</a></section>
+</div>
+</div>
+</div>
+
+<section class="rules"><div class="inner">
+<div class="kicker" style="color:var(--ink-3)"><i></i>Ce que le générateur ajoute pour toi</div>
+<h2>Les mentions obligatoires, sans y penser</h2>
+<ul>
+<li><b>La bonne mention de TVA selon la date</b> : « TVA non applicable, art. 293 B du CGI » pour une facture émise jusqu'au 31 décembre 2026, puis « TVA non applicable, art. L. 233-3 du CIBS » à partir du 1<sup>er</sup> janvier 2027. <a href="../articles/mention-tva-non-applicable-cibs-2027.html">Pourquoi ça change</a>.</li>
+<li><b>Ton identité complète</b> : nom suivi de « EI », adresse, SIREN (avec contrôle de la clé), immatriculation RCS, RM ou RNE s'il y a lieu.</li>
+<li><b>Client professionnel</b> : taux des pénalités de retard (BCE + 10 points), indemnité forfaitaire de 40 € et conditions d'escompte. <a href="penalites-retard.html">Calculer des pénalités</a>.</li>
+<li><b>Les nouvelles mentions de la facture électronique</b> : SIREN du client, catégorie de l'opération (biens, services ou les deux), adresse de livraison si elle est différente.</li>
+<li><b>Vente de biens à un particulier</b> : la garantie légale de conformité de 2 ans.</li>
+<li><b>Échéance calculée</b> à partir de la date d'émission (30 jours, 45 jours fin de mois, 60 jours…), et totaux HT, TVA et TTC si tu factures la TVA.</li>
+</ul>
+<p>La liste complète, avec les cas particuliers, est dans notre guide <a href="../articles/mentions-obligatoires-facture-micro-entrepreneur-2027.html">Mentions obligatoires d'une facture de micro-entrepreneur en 2027</a>.</p>
+<h2 style="margin-top:56px">Questions fréquentes</h2>
+<h3 class="faq-q">Une facture en PDF est-elle encore valable en 2027 ?</h3><p>Oui. Une micro-entreprise peut émettre ses factures en PDF ou sur papier jusqu'au 31 août 2027. À partir du 1<sup>er</sup> septembre 2027, les factures destinées à une entreprise établie en France devront être émises au format électronique via une plateforme agréée. Pour un client particulier, la facture reste classique et seules des données de vente sont transmises (e-reporting).</p>
+<h3 class="faq-q">Quelle mention de TVA mettre sur une facture de micro-entrepreneur ?</h3><p>En franchise en base : « TVA non applicable, art. 293 B du CGI » pour une facture émise jusqu'au 31 décembre 2026, puis « TVA non applicable, art. L. 233-3 du CIBS » à partir du 1<sup>er</sup> janvier 2027. L'ancienne mention reste tolérée jusqu'au 30 juin 2028. Le générateur choisit la bonne mention selon la date d'émission.</p>
+<h3 class="faq-q">Comment numéroter ses factures ?</h3><p>Avec une suite chronologique et continue, sans trou ni doublon, par exemple 2027-001, 2027-002… Une facture erronée ne se supprime pas : on l'annule par un avoir. Le bouton « Facture suivante » propose le numéro suivant.</p>
+<h3 class="faq-q">Mes informations sont-elles enregistrées ?</h3><p>Non. La facture est créée dans ton navigateur et rien n'est envoyé. Si tu actives « Mémoriser mes infos », tes coordonnées sont gardées uniquement sur ton appareil (stockage local du navigateur) ; décoche l'option pour les effacer.</p>
+<h3 class="faq-q">Faut-il mettre des pénalités de retard pour un client particulier ?</h3><p>Non, elles ne sont pas obligatoires, et l'indemnité de 40 € ne s'applique qu'entre professionnels. Pour un client professionnel, le taux des pénalités et l'indemnité de 40 € doivent figurer sur la facture : le générateur les ajoute.</p>
+<p class="small">Règles à jour au 16 décembre 2026 (sources : service-public.gouv.fr, impots.gouv.fr, Code de commerce art. L. 441-9 et L. 441-10). Cet outil aide à rédiger une facture : il ne remplace pas l'avis d'un professionnel pour un cas particulier.</p>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<p>Des skills et des guides en français pour que ton assistant IA fasse vraiment le travail. Sans pub, sans traceur, sans inscription.</p></div>
+<div><h4>Outils gratuits</h4><ul>
+<li><a href="../outils/generateur-facture.html">Générateur de facture</a></li>
+<li><a href="../outils/seuils-micro-entreprise.html">Simulateur micro-entreprise</a></li>
+<li><a href="../outils/penalites-retard.html">Calcul des pénalités de retard</a></li>
+<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits sur GitHub</a></li></ul></div>
+<div><h4>Guides</h4><ul>
+<li><a href="../articles/mention-tva-non-applicable-cibs-2027.html">Mention TVA 2027 (CIBS)</a></li>
+<li><a href="../articles/mentions-obligatoires-facture-micro-entrepreneur-2027.html">Mentions obligatoires 2027</a></li>
+<li><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Facture électronique 2027</a></li>
+<li><a href="../articles/installer-skill-claude.html">Installer un skill dans Claude</a></li>
+<li><a href="../articles/preparer-entretien-embauche-ia.html">Préparer un entretien avec l'IA</a></li>
+<li><a href="../articles/adapter-cv-offre-avec-ia.html">Adapter son CV avec l'IA</a></li></ul></div>
+<div><h4>Packs</h4><ul>
+<li><a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a></li>
+<li><a href="https://atelieragentik.gumroad.com/l/mgahk">Paid MCP Server Kit</a></li>
+<li><a href="https://atelieragentik.gumroad.com">Toute la boutique</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Atelier Agentik</span><span>Contenus indicatifs : vérifie toujours les sources officielles.</span></div>
+<div class="wordmark" aria-hidden="true">Atelier Agentik</div>
+</div></footer>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}));
+const links=[...document.querySelectorAll('.toc a')];if(links.length){const hs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const on=()=>{let i=0;hs.forEach((h,k)=>{if(h.getBoundingClientRect().top<140)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))};addEventListener('scroll',on,{passive:true});on()}})();
+</script><script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const fmt=(n,dec=2)=>n.toLocaleString('fr-FR',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace(/\s/g,' ');
+const eur=n=>fmt(n)+' €';
+const parse=v=>{const s=String(v).replace(/\s|€|%/g,'').replace(',','.');if(s==='')return null;const n=parseFloat(s);return isFinite(n)?n:null};
+const day=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return y&&m&&d?new Date(y,m-1,d,12):null};
+const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const dfr=x=>String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear();
+const add=(x,n)=>new Date(x.getFullYear(),x.getMonth(),x.getDate()+n,12);
+const eom=x=>new Date(x.getFullYear(),x.getMonth()+1,0,12);
+const digits=s=>String(s||'').replace(/\D/g,'');
+const luhn=s=>{let t=0;for(let i=0;i<s.length;i++){let d=+s[s.length-1-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0};
+const sirenOk=s=>{const d=digits(s);return (d.length===9||d.length===14)&&(luhn(d)||d.startsWith('356000000'))};
+const fmtSiren=s=>{const d=digits(s);return d.length===9?d.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):d.length===14?d.replace(/(\d{3})(\d{3})(\d{3})(\d{5})/,'$1 $2 $3 $4'):s};
+const ibanOk=s=>{const x=String(s).replace(/\s/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(x))return false;let m=0;for(const c of x.slice(4)+x.slice(0,4)){const v=c>='A'?String(c.charCodeAt(0)-55):c;for(const ch of v)m=(m*10+ +ch)%97}return m===1};
+const fmtIban=s=>String(s).replace(/\s/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim();
+const tvaOk=s=>{const x=String(s).replace(/\s/g,'').toUpperCase();if(x.startsWith('FR')){if(!/^FR[0-9A-Z]{2}\d{9}$/.test(x))return false;if(/^\d\d$/.test(x.slice(2,4)))return +x.slice(2,4)===(12+3*(+x.slice(4)%97))%97;return true}return /^[A-Z]{2}[0-9A-Z]{2,13}$/.test(x)};
+const ph=t=>`<span class="ph">${t}</span>`;
+const v=id=>$(id).value.trim();
+const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const VF=['v_nom','v_adr','v_siren','v_imm','v_ville','v_taux','v_tvanum','v_iban','v_contact','v_assur'];
+const K='aa-facture-vendeur',KN='aa-facture-dernier-numero';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,x){try{localStorage.setItem(k,x)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const CAT={PS:'Prestation de services',LB:'Livraison de biens',LBPS:'Biens et services'};
+
+function addLine(d='',q='1',p=''){const r=document.createElement('div');r.className='line';
+  r.innerHTML=`<input class="txt l-d" type="text" placeholder="Création d'un site vitrine" aria-label="Désignation" autocomplete="off"><input class="txt l-q" type="text" inputmode="decimal" aria-label="Quantité" autocomplete="off"><input class="txt l-p" type="text" inputmode="decimal" placeholder="0,00" aria-label="Prix unitaire hors taxes" autocomplete="off"><button type="button" class="l-x" aria-label="Supprimer la ligne">×</button>`;
+  r.querySelector('.l-d').value=d;r.querySelector('.l-q').value=q;r.querySelector('.l-p').value=p;
+  r.querySelector('.l-x').addEventListener('click',()=>{if($('lines').children.length>1)r.remove();else r.querySelectorAll('input').forEach((x,i)=>x.value=i===1?'1':'');run()});
+  $('lines').appendChild(r)}
+const lines=()=>[...$('lines').children].map(r=>({d:r.querySelector('.l-d').value.trim(),q:parse(r.querySelector('.l-q').value),p:parse(r.querySelector('.l-p').value)}));
+function nextNum(n){const m=String(n||'').match(/^(.*?)(\d+)(\D*)$/);if(!m)return '';const k=String(+m[2]+1).padStart(m[2].length,'0');return m[1]+k+m[3]}
+function dueDate(em){const e=$('ech').value;if(e==='date')return day($('d_ech').value);if(e==='45fdm')return eom(add(em,45));return add(em,+e)}
+function dueLabel(){const e=$('ech').value;return e==='0'?'à réception':e==='45fdm'?'45 jours fin de mois':e==='date'?'':e+' jours'}
+
+function run(){
+  const pro=radio('cli')==='pro',red=radio('tva')==='redevable',cat=radio('cat');
+  document.querySelectorAll('.pro-only').forEach(x=>x.hidden=!pro);
+  $('tva_box').hidden=!red;$('ech_box').hidden=$('ech').value!=='date';
+  const imm=v('v_imm');$('v_ville_box').hidden=!(imm==='RCS'||imm==='RM');$('v_ville_lab').textContent=imm==='RM'?'Département':'Ville du greffe';
+  const em=day($('d_em').value)||day(ymd(new Date())),pr=day($('d_pr').value),due=dueDate(em);
+  const L=lines().filter(l=>l.d||l.p),taux=red?+$('v_taux').value:0;
+  const ht=L.reduce((a,l)=>a+(l.q??1)*(l.p||0),0),tva=Math.round(ht*taux)/100,ttc=ht+tva;
+  const mention=red?null:(em<new Date(2027,0,1)?'TVA non applicable, art. 293 B du CGI':'TVA non applicable, art. L. 233-3 du CIBS');
+  // Vendeur
+  let nom=v('v_nom');const ei=nom&&!/\b(EI|entrepreneur individuel)\b/i.test(nom)?nom+' EI':nom;
+  const sv=v('v_siren'),svOk=sirenOk(sv),cs=v('c_siren'),csOk=!cs||sirenOk(cs);
+  const ib=v('v_iban'),ibOk=!ib||ibanOk(ib),tn=v('v_tvanum'),tnOk=!red||(tn&&tvaOk(tn)),ct=v('c_tva'),ctOk=!ct||tvaOk(ct);
+  $('v_siren').setAttribute('aria-invalid',sv&&!svOk);$('c_siren').setAttribute('aria-invalid',!!cs&&!csOk);$('v_iban').setAttribute('aria-invalid',!ibOk);$('v_tvanum').setAttribute('aria-invalid',red&&!!tn&&!tvaOk(tn));$('c_tva').setAttribute('aria-invalid',!ctOk);
+  const immTxt=imm==='RNE'?'Inscrit au RNE':imm==='RCS'?'RCS '+(v('v_ville')||'[ville]'):imm==='RM'?'RM '+(v('v_ville')||'[département]'):'';
+  const num=v('num');
+  let h=`<div class="sh-top"><div class="sh-from"><b>${ei?esc(ei):ph('Ton nom EI')}</b>${v('v_adr')?nl(v('v_adr')):ph('Ton adresse')}<br>SIREN ${sv?esc(fmtSiren(sv)):ph('000 000 000')}${immTxt?'<br>'+esc(immTxt):''}${red&&tn?'<br>N° TVA '+esc(tn.toUpperCase()):''}${v('v_contact')?'<br>'+esc(v('v_contact')):''}</div>
+<div class="sh-title"><h2>FACTURE</h2><div class="no">N° ${num?esc(num):ph('2027-001')}</div><div>Émise le ${dfr(em)}</div></div></div>
+<div class="sh-parties"><div><small>Facturé à</small><b>${v('c_nom')?esc(v('c_nom')):ph('Nom du client')}</b><br>${v('c_adr')?nl(v('c_adr')):ph('Adresse du client')}${pro?'<br>SIREN '+(cs?esc(fmtSiren(cs)):ph('à compléter')):''}${pro&&ct?'<br>N° TVA '+esc(ct.toUpperCase()):''}</div>
+<div><small>Détails</small>${cat==='LB'?'Date de la vente':'Date de la prestation'} : ${pr?dfr(pr):ph('à compléter')}<br>Catégorie : ${CAT[cat]}<br>Échéance : <b>${due?dfr(due):ph('à compléter')}</b>${dueLabel()?' ('+dueLabel()+')':''}${v('c_liv')?'<br>Livraison : '+nl(v('c_liv')):''}</div></div>
+<table class="sh-lines"><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unit. HT</th><th>Total HT</th></tr></thead><tbody>${L.length?L.map(l=>`<tr><td>${l.d?esc(l.d):ph('Désignation')}</td><td>${fmt(l.q??1,(l.q??1)%1?2:0)}</td><td>${eur(l.p||0)}</td><td>${eur((l.q??1)*(l.p||0))}</td></tr>`).join(''):`<tr><td>${ph("Ce que tu factures")}</td><td>1</td><td>${ph('0,00 €')}</td><td>${ph('0,00 €')}</td></tr>`}</tbody></table>
+<div class="sh-tot">${red?`<div><span>Total HT</span><span>${eur(ht)}</span></div><div><span>TVA ${fmt(taux,taux%1?1:0)} %</span><span>${eur(tva)}</span></div><div class="net"><span>Total TTC</span><span>${eur(ttc)}</span></div>`:`<div><span>Total HT</span><span>${eur(ht)}</span></div><div class="net"><span>Net à payer</span><span>${eur(ht)}</span></div>`}</div>
+${mention?`<div class="sh-mention">${mention}</div>`:''}
+<div class="sh-pay"><div><small>Règlement</small>Par virement${due?' avant le '+dfr(due):''}.${ib?`<div class="iban">IBAN ${esc(fmtIban(ib))}</div>`:''}</div>${v('notes')?`<div class="sh-notes">${esc(v('notes'))}</div>`:''}</div>
+<div class="sh-legal"><span>Escompte pour paiement anticipé : néant.</span>${pro?`<span>En cas de retard de paiement, des pénalités au taux d'intérêt de la Banque centrale européenne majoré de 10 points sont exigibles dès le lendemain de la date d'échéance, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (art. L. 441-10 et D. 441-5 du Code de commerce).</span>`:''}${!pro&&cat!=='PS'?`<span>Les biens vendus bénéficient de la garantie légale de conformité de 2 ans à compter de leur délivrance (art. L. 217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (art. 1641 et suivants du Code civil).</span>`:''}${v('v_assur')?`<span>Assurance professionnelle : ${esc(v('v_assur'))}</span>`:''}</div>`;
+  $('sheet').innerHTML=h;
+  // Vérification
+  const C=[],chk=(lv,t,d)=>C.push([lv,t,d]);
+  chk(nom?'ok':'bad','Ton nom suivi de « EI »',nom?'Ajouté automatiquement.':'Indique ton nom et ton prénom.');
+  chk(v('v_adr')?'ok':'bad','Ton adresse',v('v_adr')?'':'Obligatoire.');
+  chk(svOk?'ok':'bad','Ton SIREN',!sv?'Obligatoire : 9 chiffres (ou SIRET 14 chiffres).':svOk?'Clé de contrôle valide.':'Ce numéro ne passe pas le contrôle de clé : vérifie une faute de frappe.');
+  chk(v('c_nom')&&v('c_adr')?'ok':'bad','Nom et adresse du client',v('c_nom')&&v('c_adr')?'':'Obligatoires.');
+  chk(num?'ok':'bad','Numéro de facture',num?'Garde une suite chronologique, sans trou ni doublon.':'Obligatoire, par exemple 2027-001.');
+  chk(pr?'ok':'bad','Date de la vente ou de la prestation',pr?'':'Obligatoire si elle diffère de la date d\'émission : indique-la.');
+  const lok=L.length&&L.every(l=>l.d&&l.p>0);
+  chk(lok?'ok':'bad','Désignation, quantité et prix HT',lok?L.length+' ligne'+(L.length>1?'s':'')+', total '+eur(ht)+' HT.':'Chaque ligne a besoin d\'une désignation précise et d\'un prix.');
+  if(red)chk(tnOk?'ok':'bad','TVA : taux, montant et ton n° de TVA',tnOk?'Total TTC '+eur(ttc)+'.':'Ton numéro de TVA intracommunautaire est obligatoire quand tu factures la TVA.');
+  else chk('ok','Mention de franchise de TVA',em<new Date(2027,0,1)?'Facture émise en 2026 : art. 293 B du CGI. À partir du 1er janvier 2027, l\'outil passe tout seul à l\'art. L. 233-3 du CIBS.':'Nouvelle mention du CIBS, en vigueur depuis le 1er janvier 2027.');
+  chk(due?'ok':'bad','Date d\'échéance',due?(pro&&due>add(em,60)?'Attention : entre professionnels, le délai maximal est de 60 jours après la date de facture.':''):'Choisis une date.');
+  if(pro&&due&&due>add(em,60))C[C.length-1][0]='warn';
+  chk('ok',pro?'Pénalités, indemnité de 40 € et escompte':'Conditions d\'escompte',pro?'Ajoutées automatiquement.':'Pas de pénalités ni d\'indemnité de 40 € obligatoires avec un particulier.');
+  if(pro)chk(!cs?'warn':csOk?'ok':'bad','SIREN du client (facture électronique)',!cs?'Bientôt obligatoire : demande-le à ton client ou cherche-le sur annuaire-entreprises.data.gouv.fr.':csOk?'Clé de contrôle valide.':'Ce numéro ne passe pas le contrôle de clé.');
+  chk('ok','Catégorie de l\'opération',CAT[cat]+' : nouvelle mention de la facture électronique.');
+  if(ib&&!ibOk)chk('bad','IBAN','Cet IBAN ne passe pas le contrôle de clé.');
+  if(ct&&!ctOk)chk('bad','N° de TVA du client','Format ou clé incorrect.');
+  if(!red&&ht>(cat==='LB'?85000:37500))chk('warn','Seuil de franchise','Cette facture dépasse à elle seule le seuil de franchise de TVA : vérifie ta situation avec le simulateur.');
+  const bad=C.filter(c=>c[0]==='bad').length,warn=C.filter(c=>c[0]==='warn').length;
+  $('checks').innerHTML=C.map(([lv,t,d])=>`<li class="${lv}"><i>${lv==='ok'?'✓':lv==='bad'?'!':lv==='warn'?'!':'i'}</i><span><b>${t}</b>${d?esc(d):''}</span></li>`).join('');
+  if(!red&&ht>(cat==='LB'?85000:37500))$('checks').insertAdjacentHTML('beforeend','<li class="info"><i>i</i><span><a href="seuils-micro-entreprise.html" style="color:var(--peach)">Ouvrir le simulateur de seuils →</a></span></li>');
+  $('score').textContent=C.filter(c=>c[0]==='ok').length+' / '+C.length;
+  const st=$('status');st.className='pill '+(bad?'bad':warn?'warn':'ok');st.textContent=bad?bad+' point'+(bad>1?'s':'')+' à compléter':warn?'Prête, '+warn+' conseil'+(warn>1?'s':''):'Prête à envoyer';
+  $('einv').innerHTML=em>=new Date(2027,8,1)&&pro?'<b style="color:var(--snow)">Depuis le 1<sup>er</sup> septembre 2027</b>, une facture à une entreprise établie en France doit être émise par une plateforme agréée : ce PDF ne suffit plus pour ce client. Pour un particulier, le PDF reste possible.':'Jusqu\'au 31 août 2027, une micro-entreprise peut envoyer ses factures en PDF. Ensuite, les factures à une entreprise française devront passer par une plateforme agréée.';
+  if($('mem').checked){const o={};VF.forEach(k=>o[k]=$(k).value);o.tva=radio('tva');store.set(K,JSON.stringify(o))}
+}
+// Mémoire locale (seulement si l'option est cochée)
+const saved=store.get(K);
+if(saved){try{const o=JSON.parse(saved);VF.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.tva)document.querySelector(`input[name=tva][value=${o.tva}]`).checked=true;$('mem').checked=true}catch(e){}}
+$('mem').addEventListener('change',()=>{if(!$('mem').checked){store.del(K);store.del(KN)}run()});
+const today=ymd(new Date());$('d_em').value=today;$('d_pr').value=today;
+const last=store.get(KN);$('num').value=last?nextNum(last):new Date().getFullYear()+'-001';
+addLine();
+$('addl').addEventListener('click',()=>{addLine();$('lines').lastChild.querySelector('.l-d').focus();run()});
+$('f').addEventListener('input',run);$('f').addEventListener('change',run);
+$('ex').addEventListener('click',()=>{const S={v_nom:'Camille Martin',v_adr:'12 rue des Lilas\n69003 Lyon',v_siren:'912 345 675',v_imm:'RNE',v_iban:'FR76 3000 6000 0112 3456 7890 189',v_contact:'camille@exemple.fr',c_nom:'Studio Bleu SAS',c_adr:'8 quai de Saône\n69002 Lyon',c_siren:'852 741 966',notes:'Merci pour votre confiance.'};
+  Object.entries(S).forEach(([k,x])=>$(k).value=x);document.querySelector('input[name=cli][value=pro]').checked=true;document.querySelector('input[name=cat][value=PS]').checked=true;
+  $('lines').innerHTML='';addLine("Création d'un site vitrine (5 pages)",'1','1200');addLine('Maintenance mensuelle','3','45');run();
+  if(innerWidth<980)$('sheet').scrollIntoView({behavior:'smooth',block:'start'})});
+$('next').addEventListener('click',()=>{if(v('num'))store.set(KN,v('num'));$('num').value=nextNum(v('num'))||$('num').value;['c_nom','c_adr','c_siren','c_tva','c_liv','notes'].forEach(k=>$(k).value='');$('lines').innerHTML='';addLine();$('d_em').value=ymd(new Date());$('d_pr').value=ymd(new Date());run();$('c_nom').focus()});
+let oldTitle=document.title;
+function mkPrint(){let r=$('print-root');if(!r){r=document.createElement('div');r.id='print-root';document.body.appendChild(r)}r.innerHTML='';const c=$('sheet').cloneNode(true);c.removeAttribute('id');r.appendChild(c);oldTitle=document.title;document.title='Facture '+v('num')+(v('c_nom')?' - '+v('c_nom'):'');if($('mem').checked&&v('num'))store.set(KN,v('num'))}
+addEventListener('beforeprint',mkPrint);addEventListener('afterprint',()=>{const r=$('print-root');if(r)r.remove();document.title=oldTitle});
+$('pdf').addEventListener('click',()=>{mkPrint();window.print()});
+run();
+})();
+</script>
+</body></html>
