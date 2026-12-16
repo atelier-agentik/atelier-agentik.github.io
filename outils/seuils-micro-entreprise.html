@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur gratuit : seuils de TVA et plafonds micro-entreprise 2026</title>
+<meta name="description" content="Vérifie en 30 secondes si tu restes en franchise de TVA, si tu dépasses les plafonds du régime micro, et quelle mention de TVA mettre sur tes factures. Gratuit, sans inscription, rien n'est envoyé.">
+<link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/logo.png">
+<meta property="og:title" content="Simulateur gratuit : seuils de TVA et plafonds micro-entreprise">
+<meta property="og:image" content="https://atelier-agentik.github.io/img/pack-a.png">
+<style>
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;font:16px/1.5 system-ui,sans-serif;display:grid;gap:16px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:600;margin-bottom:6px}
+label{display:grid;gap:4px;font-size:15px;color:var(--muted)}
+input{font:17px system-ui,sans-serif;padding:10px 12px;border:1px solid #d6ccbb;border-radius:8px;background:#fff;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.radios{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink)}
+.radios label{display:flex;gap:6px;align-items:center;color:var(--ink)}
+.radios input{width:auto}
+#out{margin-top:26px;display:grid;gap:14px;font:16px/1.55 system-ui,sans-serif}
+.res{border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--card)}
+.res b.t{display:block;font-size:17px;margin-bottom:4px}
+.ok{border-left:6px solid #2f7a4f}.warn{border-left:6px solid #c98a1b}.bad{border-left:6px solid #b3412e}.info{border-left:6px solid #5a4a8a}
+.bar{height:8px;background:#efe8dc;border-radius:6px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#8a5a2b}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head><body>
+<header><img src="../img/logo.png" alt=""><a href="../">Atelier Agentik</a></header>
+<main>
+<h1>Seuils de TVA et plafonds micro-entreprise : le simulateur</h1>
+<div class="meta">Gratuit · sans inscription · tes chiffres restent dans ton navigateur, rien n'est envoyé</div>
+<p>Indique ton chiffre d'affaires et tu sauras tout de suite si tu restes en <b>franchise de TVA</b>, si tu approches des <b>plafonds du régime micro</b>, et quelle <b>mention de TVA</b> mettre sur tes factures.</p>
+
+<form id="f" onsubmit="return false">
+<fieldset><legend>Ton activité</legend>
+<div class="radios">
+<label><input type="radio" name="act" value="service" checked> Prestations de services</label>
+<label><input type="radio" name="act" value="vente"> Vente de marchandises / hébergement</label>
+<label><input type="radio" name="act" value="mixte"> Les deux (mixte)</label>
+</div></fieldset>
+<fieldset><legend>Chiffre d'affaires de l'année dernière (N-1)</legend>
+<div class="row2"><label>Total encaissé (€)<input id="n1t" inputmode="decimal" placeholder="ex. 30000"></label>
+<label id="n1sl">Dont prestations de services (€)<input id="n1s" inputmode="decimal" placeholder="ex. 30000"></label></div>
+</fieldset>
+<fieldset><legend>Chiffre d'affaires de cette année, depuis le 1<sup>er</sup> janvier (N)</legend>
+<div class="row2"><label>Total encaissé à ce jour (€)<input id="nt" inputmode="decimal" placeholder="ex. 12000"></label>
+<label id="nsl">Dont prestations de services (€)<input id="ns" inputmode="decimal" placeholder="ex. 12000"></label></div>
+<label>Date d'aujourd'hui<input id="d" type="date"></label>
+</fieldset>
+</form>
+
+<div id="out" aria-live="polite"></div>
+
+<div class="box"><strong>Pour ne plus jamais y penser</strong>
+Le <a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a> (5 €) apprend à Claude à tenir ton livre des recettes, à t'alerter avant ces seuils, et à faire des factures conformes (avec la bonne mention de TVA selon la date). Le diagnostic « facture électronique 2027 » est <a href="https://github.com/atelier-agentik/skills-claude-fr">gratuit ici</a>.</div>
+
+<h2>Les règles utilisées</h2>
+<table>
+<tr><th></th><th>Services</th><th>Ventes / hébergement</th></tr>
+<tr><td>Franchise de TVA, seuil de base (apprécié sur N-1)</td><td>37 500 €</td><td>85 000 €</td></tr>
+<tr><td>Franchise de TVA, seuil majoré (apprécié sur N)</td><td>41 250 €</td><td>93 500 €</td></tr>
+<tr><td>Plafond du régime micro (2026-2028)</td><td>83 600 €</td><td>203 100 €</td></tr>
+</table>
+<ul>
+<li><b>Franchise de TVA</b> : tu en bénéficies en N si ton CA N-1 ne dépasse pas le seuil de base. Si ton CA N dépasse le seuil de base sans dépasser le seuil majoré, tu restes en franchise jusqu'au 31 décembre et tu deviens redevable au 1<sup>er</sup> janvier suivant. Si tu dépasses le seuil majoré, la TVA est due dès la date du dépassement.</li>
+<li><b>Activité mixte</b> : le total ne doit pas dépasser le seuil des ventes, et la part de services celui des services.</li>
+<li><b>Régime micro</b> : un seul dépassement ne fait pas sortir du régime ; deux années civiles consécutives au-dessus du plafond le font quitter au 1<sup>er</sup> janvier suivant.</li>
+<li>Cas particuliers non couverts ici : avocats, auteurs et artistes-interprètes (seuils spécifiques), début d'activité en cours d'année (prorata), DOM.</li>
+</ul>
+<p class="small">Règles à jour au 16 décembre 2026 (sources : service-public.gouv.fr, impots.gouv.fr). Ce simulateur donne une indication et ne remplace pas l'avis d'un professionnel. Vérifie toujours les sources officielles.</p>
+</main>
+<footer>© 2026 Atelier Agentik · <a href="../">Accueil</a> · <a href="https://atelieragentik.gumroad.com">La boutique</a></footer>
+<script>
+const S={franchise:{service:{base:37500,maj:41250},vente:{base:85000,maj:93500}},micro:{service:83600,vente:203100}};
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>=0?n:null};
+const eur=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:0})+' €';
+$('d').valueAsDate=new Date();
+function act(){return document.querySelector('input[name=act]:checked').value}
+function syncFields(){const a=act();$('n1sl').style.display=$('nsl').style.display=a==='mixte'?'':'none'}
+function parts(t,s,a){if(a==='service')return{tot:t,svc:t};if(a==='vente')return{tot:t,svc:0};return{tot:t,svc:s??0}}
+function card(cls,title,body,pct){return `<div class="res ${cls}"><b class="t">${title}</b>${body}${pct!=null?`<div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}</div>`}
+function run(){
+  syncFields();
+  const a=act(), n1t=num($('n1t').value), nt=num($('nt').value);
+  const out=[];
+  const d=$('d').value?new Date($('d').value+'T12:00:00'):new Date();
+  if(nt===null&&n1t===null){$('out').innerHTML='';return}
+  const N1=n1t!==null?parts(n1t,num($('n1s').value),a):null;
+  const N=nt!==null?parts(nt,num($('ns').value),a):null;
+  const checks=[];
+  if(a!=='vente')checks.push(['services','svc',S.franchise.service,S.micro.service]);
+  if(a!=='service')checks.push([a==='mixte'?'total ventes + services':'ventes','tot',S.franchise.vente,S.micro.vente]);
+  // Franchise
+  let franchise='ok',msg=[];
+  for(const [lab,k,f] of checks){
+    if(N1&&N1[k]>f.base){franchise='bad';msg.push(`CA ${lab} de l'an dernier (${eur(N1[k])}) au-dessus du seuil de base (${eur(f.base)}) : pas de franchise cette année, tu factures la TVA.`);}
+  }
+  if(franchise!=='bad'&&N){
+    for(const [lab,k,f] of checks){
+      if(N[k]>f.maj){franchise='bad';msg.push(`CA ${lab} de cette année (${eur(N[k])}) au-dessus du seuil majoré (${eur(f.maj)}) : la TVA est due <b>depuis la date du dépassement</b>. Tes factures suivantes doivent la mentionner.`);}
+      else if(N[k]>f.base){if(franchise==='ok')franchise='warn';msg.push(`CA ${lab} (${eur(N[k])}) au-dessus du seuil de base (${eur(f.base)}) mais sous le seuil majoré : tu restes en franchise jusqu'au 31 décembre, puis TVA à partir du 1<sup>er</sup> janvier. Il te reste ${eur(f.maj-N[k])} avant le seuil majoré.`);}
+      else{msg.push(`CA ${lab} : ${eur(N[k])} sur ${eur(f.base)}, soit ${Math.round(N[k]/f.base*100)} % du seuil de base. Marge restante : ${eur(f.base-N[k])}.`);}
+    }
+  }
+  const main=checks[checks.length-1], pct=N?N[main[1]]/main[2].base*100:null;
+  const ftitle={ok:'Franchise de TVA : tu es dedans ✅',warn:'Franchise de TVA : attention, tu la perds au 1er janvier ⚠️',bad:'Franchise de TVA : tu dois facturer la TVA ❌'}[franchise];
+  out.push(card(franchise,ftitle,msg.join('<br>'),franchise!=='bad'?pct:null));
+  if(franchise!=='ok'&&pct!==null&&N&&franchise==='ok'){}
+  // Micro
+  if(N||N1){
+    let m=[],cls='ok';
+    for(const [lab,k,,plaf] of checks){
+      const vN=N?N[k]:null,v1=N1?N1[k]:null;
+      if(vN!==null&&vN>plaf&&v1!==null&&v1>plaf){cls='bad';m.push(`${lab} : plafond (${eur(plaf)}) dépassé deux années de suite, tu sors du régime micro au 1<sup>er</sup> janvier prochain.`)}
+      else if((vN!==null&&vN>plaf)||(v1!==null&&v1>plaf)){if(cls==='ok')cls='warn';m.push(`${lab} : plafond de ${eur(plaf)} dépassé une année. Tu restes micro, mais un 2<sup>e</sup> dépassement consécutif t'en ferait sortir.`)}
+      else if(vN!==null&&vN>plaf*0.8){if(cls==='ok')cls='warn';m.push(`${lab} : ${Math.round(vN/plaf*100)} % du plafond de ${eur(plaf)}.`)}
+      else if(vN!==null){m.push(`${lab} : ${eur(vN)} sur ${eur(plaf)}, large marge.`)}
+    }
+    out.push(card(cls,{ok:'Régime micro : aucun souci ✅',warn:'Régime micro : à surveiller ⚠️',bad:'Régime micro : sortie au 1er janvier ❌'}[cls],m.join('<br>')));
+  }
+  // Mention
+  if(franchise!=='bad'){
+    const cibs=d>=new Date('2027-01-01T00:00:00');
+    out.push(card('info','Mention à écrire sur tes factures',`<code>${cibs?'TVA non applicable, art. L. 233-3 du CIBS':'TVA non applicable, art. 293 B du CGI'}</code><br><span class="small">${cibs?'Nouvelle mention depuis le 1er janvier 2027.':"Jusqu'au 31 décembre 2026. À partir du 1er janvier 2027 : « TVA non applicable, art. L. 233-3 du CIBS »."}</span>`));
+  }
+  // E-invoicing
+  const sep27=new Date('2027-09-01T00:00:00');
+  out.push(card('info','Facture électronique : ton calendrier',`✔ Depuis le 1<sup>er</sup> septembre 2026 : tu dois pouvoir <b>recevoir</b> des factures électroniques (plateforme agréée).<br>${d<sep27?`⏳ Dans ${Math.ceil((sep27-d)/86400000)} jours (1<sup>er</sup> septembre 2027) : tu devras <b>émettre</b> tes factures aux entreprises en électronique.`:'✔ Depuis le 1<sup>er</sup> septembre 2027 : tes factures aux entreprises doivent être électroniques.'}<br><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Lire le guide complet</a>`));
+  $('out').innerHTML=out.join('');
+}
+document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',run));
+syncFields();
+</script>
+</body></html>
