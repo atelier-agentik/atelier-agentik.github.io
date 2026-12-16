@@ -1,197 +1,233 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulateur gratuit : seuils de TVA et plafonds micro-entreprise 2026</title>
-<meta name="description" content="Vérifie en 30 secondes si tu restes en franchise de TVA, si tu dépasses les plafonds du régime micro, et quelle mention de TVA mettre sur tes factures. Gratuit, sans inscription, rien n'est envoyé.">
-<meta name="theme-color" content="#fbfaf7">
-<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<title>Simulateur gratuit : franchise de TVA et plafonds micro-entreprise 2026-2027</title>
+<meta name="description" content="Vérifie en 30 secondes si tu restes en franchise de TVA, où tu en es des plafonds du régime micro et quelle mention de TVA écrire. Gratuit, sans inscription, rien n'est envoyé.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="Simulateur gratuit : franchise de TVA et plafonds micro-entreprise 2026-2027">
+<meta property="og:description" content="Vérifie en 30 secondes si tu restes en franchise de TVA, où tu en es des plafonds du régime micro et quelle mention de TVA écrire. Gratuit, sans inscription, rien n'est envoyé.">
+<meta property="og:image" content="https://atelier-agentik.github.io/img/og-accueil.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/logo.png">
-<meta property="og:title" content="Simulateur gratuit : seuils de TVA et plafonds micro-entreprise">
-<meta property="og:image" content="https://atelier-agentik.github.io/img/pack-a.png">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6);align-items:start;margin-top:var(--s6)}
-@media(max-width:900px){.tool{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--s5)}
-form.panel{display:grid;gap:var(--s5);position:sticky;top:84px}
-@media(max-width:900px){form.panel{position:static}}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:var(--s3);min-width:0}
-legend{font-weight:650;font-size:15px;margin-bottom:var(--s2);padding:0}
-.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:8px;vertical-align:1px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
-.seg label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border-radius:7px;font-size:14px;font-weight:550;color:var(--ink-2);cursor:pointer;line-height:1.25}
-.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg label:has(input:checked){background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(22,22,29,.12)}
-.seg label:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:1px}
-.field{display:grid;gap:6px;font-size:14px;font-weight:550;color:var(--ink-2)}
-.field .hint{font-weight:400;color:var(--muted);font-size:13px}
-.input{position:relative}
-.input input{width:100%;font:500 17px var(--font);font-variant-numeric:tabular-nums;color:var(--ink);padding:11px 40px 11px 14px;min-height:48px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
-.input input[type=date]{padding-right:14px}
-.input input:hover{border-color:#b9b2a2}
-.input input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,107,53,.22)}
-.input .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--s3)}
-.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s4);margin:0}
-#out{display:grid;gap:var(--s4)}
-.empty{display:grid;gap:6px;place-items:center;text-align:center;min-height:260px;padding:var(--s6);border:1.5px dashed var(--line-strong);border-radius:var(--radius);color:var(--muted);font-size:15px}
-.empty b{color:var(--ink);font-size:17px}
-.res{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--s4) var(--s5);font-size:15.5px;line-height:1.6;color:var(--ink-2);border-top:4px solid var(--line-strong)}
-.res.ok{border-top-color:var(--ok)}.res.warn{border-top-color:#d99a1c}.res.bad{border-top-color:var(--bad)}.res.info{border-top-color:var(--info)}
-.res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);margin-bottom:6px}
-.res h3{margin:0;font-size:17px;line-height:1.35}
-.pill{flex:none;font-size:12px;font-weight:650;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.info{background:var(--info-bg);color:var(--info)}
-.res code{display:inline-block;margin:6px 0;font-size:14.5px;padding:6px 10px;background:var(--surface-2);color:var(--ink)}
-.bar{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;margin-top:var(--s3);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
-.bar i.warn{background:#d99a1c}.bar i.bad{background:var(--bad)}
-.bar-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
-.small{font-size:13px;color:var(--muted)}
-.rules{margin-top:var(--s8)}
-.rules ul{padding-left:1.2em;color:var(--ink-2)}.rules li{margin-bottom:var(--s2)}
-</style>
-</head><body><a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="32" height="32">Atelier Agentik</a>
-<nav class="nav" aria-label="Navigation principale">
-<a href="../outils/seuils-micro-entreprise.html" aria-current="page">Simulateur</a>
-<a href="../#articles">Guides</a>
-<a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits</a>
-<a class="btn btn-primary" href="../#packs">Les packs</a>
-</nav></div></header>
-<main id="contenu"><div class="wrap">
-<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">/</span>Outils<span aria-hidden="true">/</span>Simulateur TVA et plafonds</nav>
-<div class="eyebrow">Outil gratuit · micro-entreprise</div>
-<h1>Seuils de TVA et plafonds micro&#8209;entreprise</h1>
-<p class="lead">Saisis ton chiffre d'affaires : tu vois tout de suite si tu restes en franchise de TVA, où tu en es des plafonds du régime micro et quelle mention écrire sur tes factures.</p>
+.sim{display:grid;grid-template-columns:420px minmax(0,1fr);gap:22px;align-items:start;padding-bottom:110px}
+@media(max-width:980px){.sim{grid-template-columns:1fr}}
+.controls{position:sticky;top:96px;background:linear-gradient(180deg,var(--night-3),var(--night-2));border:1px solid var(--edge);border-radius:24px;padding:26px;display:grid;gap:26px}
+@media(max-width:980px){.controls{position:static}}
+.controls>*,.money,.money .box{min-width:0}
+.ctl-h{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fog-2);margin-bottom:12px}
+.ctl-h b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,107,53,.15);color:var(--orange-2);font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--night);border:1px solid var(--edge)}
+.seg label{position:relative;display:grid;place-items:center;min-height:46px;padding:4px 6px;border-radius:10px;font-size:14px;font-weight:550;color:var(--fog);cursor:pointer;text-align:center;line-height:1.2;transition:background .2s,color .2s}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--snow);color:var(--ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:2px}
+.money{display:grid;gap:10px}
+.money+.money{margin-top:16px}
+.money .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--fog)}
+.money .box{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--edge-2);padding-bottom:6px;transition:border-color .2s}
+.money .box:focus-within{border-color:var(--orange)}
+.money input[type=text]{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:var(--snow);font:700 40px/1.1 var(--display);letter-spacing:-.04em;padding:0;font-variant-numeric:tabular-nums}
+.money input[type=text]::placeholder{color:#4a4955}
+.money .box span{font:600 22px var(--display);color:var(--fog-2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--v,0%),rgba(255,255,255,.1) var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.1)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--orange)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--snow);border:4px solid var(--orange);margin-top:-8px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--snow);border:4px solid var(--orange)}
+.date{width:100%;background:var(--night);border:1px solid var(--edge-2);border-radius:12px;color:var(--snow);font:500 16px var(--sans);padding:12px 14px;min-height:48px;color-scheme:dark}
+.date:focus{outline:0;border-color:var(--orange)}
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fog-2);margin:0;padding-top:18px;border-top:1px solid var(--edge)}
+.privacy svg{width:16px;height:16px;flex:none;color:var(--mint);margin-top:2px}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.dash{grid-template-columns:1fr}}
+.card{background:var(--night-2);border:1px solid var(--edge);border-radius:24px;padding:26px;display:grid;gap:14px;align-content:start;position:relative;overflow:hidden}
+.card.span{grid-column:1/-1}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fog-2)}
+.card h2{margin:0;font:700 clamp(26px,3vw,36px)/1.08 var(--display);letter-spacing:-.04em}
+.card h3{margin:0;font:700 22px/1.15 var(--display);letter-spacing:-.03em}
+.card p{margin:0;color:var(--fog);font-size:15px;line-height:1.6}
+.card.hero-card{background:radial-gradient(500px 260px at 100% 0%,var(--glow,rgba(255,107,53,.18)),transparent 70%),var(--night-2)}
+.card.hero-card.ok{--glow:rgba(91,227,161,.16)}.card.hero-card.warn{--glow:rgba(255,192,77,.18)}.card.hero-card.bad{--glow:rgba(255,107,122,.2)}
+.bignum{font:800 clamp(44px,6vw,68px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.bignum small{font:500 16px var(--sans);letter-spacing:0;color:var(--fog);margin-left:8px}
+.gauge{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.07);margin:28px 0 30px}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--mint);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.gauge i.warn{background:linear-gradient(90deg,var(--mint),var(--amber))}.gauge i.bad{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.gauge u{position:absolute;top:-6px;bottom:-6px;width:2px;border-radius:2px;background:var(--snow);opacity:.75}
+.gauge u span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11.5px var(--mono);color:var(--fog);text-decoration:none}
+.gauge u.lo span{top:calc(100% + 6px);bottom:auto}
+.lines{display:grid;gap:8px;font-size:14.5px;color:var(--fog)}
+.lines div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding-top:8px}
+.lines b{color:var(--snow);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mention{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--night);border:1px solid var(--edge-2);border-radius:14px;padding:12px 12px 12px 16px;font:14.5px/1.45 var(--mono);color:var(--peach)}
+.mention button{font:600 13px var(--sans);color:var(--snow);background:rgba(255,255,255,.07);border:1px solid var(--edge-2);border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer;flex:none}
+.mention button:hover{background:rgba(255,255,255,.14)}
+.empty{grid-column:1/-1;display:grid;place-items:center;text-align:center;gap:10px;min-height:420px;border:1.5px dashed var(--edge-2);border-radius:24px;padding:40px;color:var(--fog)}
+.empty b{font:700 26px var(--display);letter-spacing:-.03em;color:var(--snow)}
+.empty .ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.empty .ex button{font:500 14px var(--sans);color:var(--snow);background:rgba(255,255,255,.05);border:1px solid var(--edge-2);border-radius:99px;min-height:40px;padding:0 16px;cursor:pointer}
+.empty .ex button:hover{border-color:var(--orange);background:rgba(255,107,53,.1)}
+.cta-card{background:var(--orange);color:#1a0b04;border:0}
+.cta-card p{color:#3b1606}
+.cta-card .top{color:#5a2108}
+.cta-card .btn{justify-self:start;background:#160904;color:#fff}
+.rules{background:var(--paper);color:var(--ink)}
+.rules .inner{max-width:860px;margin:0 auto;padding:90px 28px 100px}
+.rules h2{font:700 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 10px}
+.rules ul{padding-left:1.2em;color:#2a2830;font-size:16.5px;line-height:1.7}
+.rules li{margin-bottom:10px}.rules li::marker{color:var(--orange)}
+.rules .small{font-size:13.5px;color:var(--ink-3)}
+.sim-hero{padding:140px 0 44px;position:relative;isolation:isolate}
+.sim-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 85% 0%,rgba(255,107,53,.22),transparent 70%)}
+.sim-hero .sub{margin-top:20px}
+</style></head><body><a class="skip" href="#contenu">Aller au contenu</a>
+<div class="nav-shell"><nav class="nav" aria-label="Navigation principale">
+<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<ul><li><a href="../outils/seuils-micro-entreprise.html" aria-current="page">Simulateur</a></li><li><a href="../#guides">Guides</a></li><li><a href="../#packs">Packs</a></li><li><a href="../#faq">FAQ</a></li></ul>
+<a class="btn btn-orange btn-sm" href="../#packs">Voir les packs</a>
+</nav></div>
+<main id="contenu">
+<section class="sim-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span>Outils<span>/</span>Simulateur</nav>
+<h1 class="display h-l">Franchise de TVA et plafonds micro&#8209;entreprise, <span class="serif o">en direct.</span></h1>
+<p class="sub">Bouge les curseurs ou tape ton chiffre d'affaires : tu vois tout de suite où tu en es, quelle mention écrire et ce qui t'attend en 2027.</p>
+</div></section>
 
-<div class="tool">
-<form id="f" class="panel" onsubmit="return false" aria-label="Tes chiffres">
-<fieldset><legend><span class="step">1</span>Ton activité</legend>
-<div class="seg" role="radiogroup">
+<div class="wrap sim">
+<form class="controls" id="f" onsubmit="return false" aria-label="Tes chiffres">
+<div><div class="ctl-h"><b>1</b>Ton activité</div>
+<div class="seg" role="radiogroup" aria-label="Type d'activité">
 <label><input type="radio" name="act" value="service" checked>Services</label>
-<label><input type="radio" name="act" value="vente">Ventes / hébergement</label>
+<label><input type="radio" name="act" value="vente">Ventes</label>
 <label><input type="radio" name="act" value="mixte">Les deux</label>
-</div></fieldset>
-<fieldset><legend><span class="step">2</span>L'année dernière (N-1)</legend>
-<div class="row2">
-<label class="field">Chiffre d'affaires total<span class="input"><input id="n1t" inputmode="decimal" autocomplete="off" placeholder="30 000"><span class="unit">€</span></span></label>
-<label class="field" id="n1sl">Dont services<span class="input"><input id="n1s" inputmode="decimal" autocomplete="off" placeholder="20 000"><span class="unit">€</span></span></label>
-</div></fieldset>
-<fieldset><legend><span class="step">3</span>Cette année (N), depuis le 1<sup>er</sup> janvier</legend>
-<div class="row2">
-<label class="field">Chiffre d'affaires encaissé<span class="input"><input id="nt" inputmode="decimal" autocomplete="off" placeholder="12 000"><span class="unit">€</span></span></label>
-<label class="field" id="nsl">Dont services<span class="input"><input id="ns" inputmode="decimal" autocomplete="off" placeholder="8 000"><span class="unit">€</span></span></label>
+</div></div>
+<div><div class="ctl-h"><b>2</b>Cette année, depuis janvier</div>
+<div class="money"><label class="lab" for="nt"><span>Chiffre d'affaires encaissé</span></label><div class="box"><input type="text" id="nt" inputmode="numeric" autocomplete="off" placeholder="0"><span>€</span></div><input type="range" id="nt_r" min="0" max="120000" step="500" value="0" aria-label="Curseur du chiffre d'affaires de cette année"></div>
+<div class="money mixte-only"><label class="lab" for="ns"><span>Dont services</span></label><div class="box"><input type="text" id="ns" inputmode="numeric" autocomplete="off" placeholder="0"><span>€</span></div><input type="range" id="ns_r" min="0" max="120000" step="500" value="0" aria-label="Curseur de la part services de cette année"></div>
 </div>
-<label class="field">Date du calcul<span class="hint">Change-la pour simuler une date future.</span><span class="input"><input id="d" type="date"></span></label>
-</fieldset>
-<p class="privacy"><span aria-hidden="true">🔒</span><span>Rien n'est envoyé ni enregistré : le calcul se fait uniquement sur ton appareil.</span></p>
+<div><div class="ctl-h"><b>3</b>L'année dernière</div>
+<div class="money"><label class="lab" for="n1t"><span>Chiffre d'affaires de l'an dernier</span></label><div class="box"><input type="text" id="n1t" inputmode="numeric" autocomplete="off" placeholder="0"><span>€</span></div><input type="range" id="n1t_r" min="0" max="120000" step="500" value="0" aria-label="Curseur du chiffre d'affaires de l'an dernier"></div>
+<div class="money mixte-only"><label class="lab" for="n1s"><span>Dont services</span></label><div class="box"><input type="text" id="n1s" inputmode="numeric" autocomplete="off" placeholder="0"><span>€</span></div><input type="range" id="n1s_r" min="0" max="120000" step="500" value="0" aria-label="Curseur de la part services de l'an dernier"></div>
+</div>
+<div><div class="ctl-h"><b>4</b>Date du calcul</div><input class="date" type="date" id="d" aria-label="Date du calcul"></div>
+<p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Rien n'est envoyé ni enregistré : tout est calculé sur ton appareil.</span></p>
 </form>
-
-<div>
-<div id="out" aria-live="polite"></div>
-<div class="box cta"><strong>Ne plus jamais y penser</strong>
-Le <a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a> apprend à Claude à tenir ton livre des recettes, à t'alerter avant ces seuils et à produire des factures conformes, avec la bonne mention de TVA selon la date. Le diagnostic « facture électronique 2027 » est <a href="https://github.com/atelier-agentik/skills-claude-fr">gratuit</a>.<br>
-<a class="btn btn-primary" href="https://atelieragentik.gumroad.com/l/apsmzb">Voir le pack, 5 €</a></div>
-</div>
+<div class="dash" id="out" aria-live="polite"></div>
 </div>
 
-<section class="rules" style="max-width:760px">
-<h2>Les règles utilisées</h2>
+<section class="rules"><div class="inner">
+<div class="kicker" style="color:var(--ink-3)"><i></i>Les règles utilisées</div>
+<h2>D'où viennent ces chiffres&nbsp;?</h2>
 <div class="table-wrap"><table>
 <tr><th>Seuil</th><th class="num">Services</th><th class="num">Ventes / hébergement</th></tr>
-<tr><td>Franchise de TVA, seuil de base (apprécié sur N-1)</td><td class="num">37 500 €</td><td class="num">85 000 €</td></tr>
-<tr><td>Franchise de TVA, seuil majoré (apprécié sur N)</td><td class="num">41 250 €</td><td class="num">93 500 €</td></tr>
-<tr><td>Plafond du régime micro (2026-2028)</td><td class="num">83 600 €</td><td class="num">203 100 €</td></tr>
+<tr><td>Franchise de TVA, seuil de base (apprécié sur l'année précédente)</td><td class="num">37 500 €</td><td class="num">85 000 €</td></tr>
+<tr><td>Franchise de TVA, seuil majoré (apprécié sur l'année en cours)</td><td class="num">41 250 €</td><td class="num">93 500 €</td></tr>
+<tr><td>Plafond du régime micro (2026-2028)</td><td class="num">83 600 €</td><td class="num">203 100 €</td></tr>
 </table></div>
 <ul>
-<li><b>Franchise de TVA</b> : tu en bénéficies en N si ton CA N-1 ne dépasse pas le seuil de base. Si ton CA N dépasse le seuil de base sans dépasser le seuil majoré, tu restes en franchise jusqu'au 31 décembre et tu deviens redevable au 1<sup>er</sup> janvier suivant. Si tu dépasses le seuil majoré, la TVA est due dès la date du dépassement.</li>
-<li><b>Activité mixte</b> : le total ne doit pas dépasser le seuil des ventes, et la part de services celui des services.</li>
-<li><b>Régime micro</b> : un seul dépassement ne fait pas sortir du régime ; deux années civiles consécutives au-dessus du plafond le font quitter au 1<sup>er</sup> janvier suivant.</li>
-<li>Cas particuliers non couverts ici : avocats, auteurs et artistes-interprètes (seuils spécifiques), début d'activité en cours d'année (prorata), DOM.</li>
+<li><b>Franchise de TVA</b> : tu en bénéficies si ton CA de l'an dernier ne dépasse pas le seuil de base. Si ton CA de cette année dépasse le seuil de base sans dépasser le seuil majoré, tu restes en franchise jusqu'au 31 décembre et tu deviens redevable au 1<sup>er</sup> janvier suivant. Au-delà du seuil majoré, la TVA est due dès la date du dépassement.</li>
+<li><b>Activité mixte</b> : le total ne doit pas dépasser le seuil des ventes, et la part de services celui des services.</li>
+<li><b>Régime micro</b> : un seul dépassement ne fait pas sortir du régime ; deux années civiles consécutives au-dessus du plafond le font quitter au 1<sup>er</sup> janvier suivant.</li>
+<li>Cas non couverts : avocats, auteurs et artistes-interprètes (seuils spécifiques), début d'activité en cours d'année (prorata), DOM.</li>
 </ul>
-<p class="small">Règles à jour au 16 décembre 2026 (sources : service-public.gouv.fr, impots.gouv.fr). Ce simulateur donne une indication et ne remplace pas l'avis d'un professionnel. Vérifie toujours les sources officielles.</p>
-</section>
-</div></main>
-<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="32" height="32">Atelier Agentik</a>
-<p>Des skills et des guides en français pour que ton assistant IA t'aide vraiment. Sans pub, sans traceur.</p></div>
+<p class="small">Règles à jour au 16 décembre 2026 (sources : service-public.gouv.fr, impots.gouv.fr). Ce simulateur donne une indication et ne remplace pas l'avis d'un professionnel.</p>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<p>Des skills et des guides en français pour que ton assistant IA fasse vraiment le travail. Sans pub, sans traceur, sans inscription.</p></div>
 <div><h4>Ressources</h4><ul>
 <li><a href="../outils/seuils-micro-entreprise.html">Simulateur TVA et plafonds</a></li>
 <li><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Facture électronique 2027</a></li>
 <li><a href="../articles/adapter-cv-offre-avec-ia.html">Adapter son CV avec l'IA</a></li>
-<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits (GitHub)</a></li></ul></div>
+<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits sur GitHub</a></li></ul></div>
 <div><h4>Packs</h4><ul>
 <li><a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a></li>
 <li><a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a></li>
 <li><a href="https://atelieragentik.gumroad.com/l/mgahk">Paid MCP Server Kit</a></li>
 <li><a href="https://atelieragentik.gumroad.com">Toute la boutique</a></li></ul></div>
 </div>
-<div class="wrap" style="padding-bottom:32px"><small>© 2026 Atelier Agentik · Contenus indicatifs, vérifie toujours les sources officielles.</small></div>
-</footer>
-<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}))</script>
-<script>const EMPTY='<div class="empty"><b>Tes résultats s\'afficheront ici</b><span>Saisis au moins un chiffre d\'affaires à gauche. Le calcul est instantané et se fait uniquement dans ton navigateur.</span></div>';
-
-const S={franchise:{service:{base:37500,maj:41250},vente:{base:85000,maj:93500}},micro:{service:83600,vente:203100}};
+<div class="legal"><span>© 2026 Atelier Agentik</span><span>Contenus indicatifs : vérifie toujours les sources officielles.</span></div>
+<div class="wordmark" aria-hidden="true">Atelier Agentik</div>
+</div></footer>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}));
+const links=[...document.querySelectorAll('.toc a')];if(links.length){const hs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const on=()=>{let i=0;hs.forEach((h,k)=>{if(h.getBoundingClientRect().top<140)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))};addEventListener('scroll',on,{passive:true});on()}})();
+</script><script>
+(()=>{
+const S={f:{service:{base:37500,maj:41250},vente:{base:85000,maj:93500}},m:{service:83600,vente:203100}};
 const $=id=>document.getElementById(id);
-const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>=0?n:null};
-const eur=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:0})+' €';
-$('d').valueAsDate=new Date();
-function act(){return document.querySelector('input[name=act]:checked').value}
-function syncFields(){const a=act();$('n1sl').style.display=$('nsl').style.display=a==='mixte'?'':'none'}
-function parts(t,s,a){if(a==='service')return{tot:t,svc:t};if(a==='vente')return{tot:t,svc:0};return{tot:t,svc:s??0}}
-const PILL={ok:'OK',warn:'À surveiller',bad:'Action requise',info:'Info'};
-function card(cls,title,body,pct){title=title.replace(/\s*[✅⚠️❌]+\uFE0F?\s*$/u,'');return `<section class="res ${cls}"><div class="res-head"><h3>${title}</h3><span class="pill ${cls}">${PILL[cls]}</span></div><div class="res-body">${body}</div>${pct!=null?`<div class="bar" role="img" aria-label="${Math.round(pct)} % du seuil"><i class="${cls}" style="width:${Math.min(100,pct)}%"></i></div><div class="bar-legend"><span>0 €</span><span>${Math.round(pct)} % du seuil de base</span></div>`:''}</section>`}
+const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0');const eur=n=>fmt(n)+'\u00a0€';
+const parse=v=>{const s=String(v).replace(/[^\d,.]/g,'').replace(',','.');if(s==='')return null;const n=parseFloat(s);return isFinite(n)?n:null};
+const act=()=>document.querySelector('input[name=act]:checked').value;
+const fields=['nt','ns','n1t','n1s'];
+function setRange(id){const r=$(id+'_r'),v=parse($(id).value)||0;r.value=Math.min(v,r.max);r.style.setProperty('--v',(Math.min(v,r.max)/r.max*100)+'%')}
+fields.forEach(id=>{
+  $(id).addEventListener('input',()=>{setRange(id);run()});
+  $(id).addEventListener('blur',()=>{const v=parse($(id).value);if(v!==null)$(id).value=fmt(v)});
+  $(id+'_r').addEventListener('input',e=>{const v=+e.target.value;$(id).value=v?fmt(v):'';e.target.style.setProperty('--v',(v/e.target.max*100)+'%');run()});
+});
+document.querySelectorAll('input[name=act]').forEach(r=>r.addEventListener('change',()=>{const a=act();const max=a==='service'?120000:250000;['nt_r','n1t_r'].forEach(id=>{$(id).max=max});fields.forEach(setRange);run()}));
+$('d').valueAsDate=new Date();$('d').addEventListener('input',run);
+function parts(t,s,a){if(t===null)return null;if(a==='service')return{tot:t,svc:t};if(a==='vente')return{tot:t,svc:0};return{tot:t,svc:Math.min(s??0,t)}}
+const PILL={ok:'Tout va bien',warn:'À surveiller',bad:'Action requise',info:'Info'};
+const pill=c=>`<span class="pill ${c}">${PILL[c]}</span>`;
+function gauge(v,max,marks,cls){const pct=x=>Math.min(100,x/max*100);return `<div class="gauge" role="img" aria-label="${eur(v)} sur une échelle jusqu'à ${eur(max)}"><i class="${cls}" style="width:${pct(v)}%"></i>${marks.map((m,i)=>`<u class="${i%2?'lo':''}" style="left:${pct(m[0])}%"><span>${m[1]}</span></u>`).join('')}</div>`}
+window.__ex=(a,nt,n1)=>{document.querySelector(`input[name=act][value=${a}]`).checked=true;document.querySelector(`input[name=act][value=${a}]`).dispatchEvent(new Event('change'));$('nt').value=fmt(nt);$('n1t').value=fmt(n1);fields.forEach(setRange);run()};
 function run(){
-  syncFields();
-  const a=act(), n1t=num($('n1t').value), nt=num($('nt').value);
-  const out=[];
+  const a=act();document.querySelectorAll('.mixte-only').forEach(e=>e.style.display=a==='mixte'?'':'none');
+  const N=parts(parse($('nt').value),parse($('ns').value),a), N1=parts(parse($('n1t').value),parse($('n1s').value),a);
   const d=$('d').value?new Date($('d').value+'T12:00:00'):new Date();
-  if(nt===null&&n1t===null){$('out').innerHTML=EMPTY;return}
-  const N1=n1t!==null?parts(n1t,num($('n1s').value),a):null;
-  const N=nt!==null?parts(nt,num($('ns').value),a):null;
+  const out=$('out');
+  if(!N&&!N1){out.innerHTML=`<div class="empty"><div><b>Ton tableau de bord apparaîtra ici</b><p style="margin:8px 0 0">Tape ton chiffre d'affaires ou bouge un curseur. Ou essaie un exemple :</p><div class="ex"><button type="button" onclick="__ex('service',28000,30000)">Graphiste, 28 000 €</button><button type="button" onclick="__ex('service',39000,34000)">Consultant, 39 000 €</button><button type="button" onclick="__ex('vente',60000,52000)">Boutique, 60 000 €</button></div></div></div>`;return}
   const checks=[];
-  if(a!=='vente')checks.push(['services','svc',S.franchise.service,S.micro.service]);
-  if(a!=='service')checks.push([a==='mixte'?'total ventes + services':'ventes','tot',S.franchise.vente,S.micro.vente]);
-  // Franchise
-  let franchise='ok',msg=[];
-  for(const [lab,k,f] of checks){
-    if(N1&&N1[k]>f.base){franchise='bad';msg.push(`CA ${lab} de l'an dernier (${eur(N1[k])}) au-dessus du seuil de base (${eur(f.base)}) : pas de franchise cette année, tu factures la TVA.`);}
-  }
-  if(franchise!=='bad'&&N){
-    for(const [lab,k,f] of checks){
-      if(N[k]>f.maj){franchise='bad';msg.push(`CA ${lab} de cette année (${eur(N[k])}) au-dessus du seuil majoré (${eur(f.maj)}) : la TVA est due <b>depuis la date du dépassement</b>. Tes factures suivantes doivent la mentionner.`);}
-      else if(N[k]>f.base){if(franchise==='ok')franchise='warn';msg.push(`CA ${lab} (${eur(N[k])}) au-dessus du seuil de base (${eur(f.base)}) mais sous le seuil majoré : tu restes en franchise jusqu'au 31 décembre, puis TVA à partir du 1<sup>er</sup> janvier. Il te reste ${eur(f.maj-N[k])} avant le seuil majoré.`);}
-      else{msg.push(`CA ${lab} : ${eur(N[k])} sur ${eur(f.base)}, soit ${Math.round(N[k]/f.base*100)} % du seuil de base. Marge restante : ${eur(f.base-N[k])}.`);}
-    }
-  }
-  const main=checks[checks.length-1], pct=N?N[main[1]]/main[2].base*100:null;
-  const ftitle={ok:'Franchise de TVA : tu es dedans ✅',warn:'Franchise de TVA : attention, tu la perds au 1er janvier ⚠️',bad:'Franchise de TVA : tu dois facturer la TVA ❌'}[franchise];
-  out.push(card(franchise,ftitle,msg.join('<br>'),franchise!=='bad'?pct:null));
-  if(franchise!=='ok'&&pct!==null&&N&&franchise==='ok'){}
-  // Micro
-  if(N||N1){
-    let m=[],cls='ok';
-    for(const [lab,k,,plaf] of checks){
-      const vN=N?N[k]:null,v1=N1?N1[k]:null;
-      if(vN!==null&&vN>plaf&&v1!==null&&v1>plaf){cls='bad';m.push(`${lab} : plafond (${eur(plaf)}) dépassé deux années de suite, tu sors du régime micro au 1<sup>er</sup> janvier prochain.`)}
-      else if((vN!==null&&vN>plaf)||(v1!==null&&v1>plaf)){if(cls==='ok')cls='warn';m.push(`${lab} : plafond de ${eur(plaf)} dépassé une année. Tu restes micro, mais un 2<sup>e</sup> dépassement consécutif t'en ferait sortir.`)}
-      else if(vN!==null&&vN>plaf*0.8){if(cls==='ok')cls='warn';m.push(`${lab} : ${Math.round(vN/plaf*100)} % du plafond de ${eur(plaf)}.`)}
-      else if(vN!==null){m.push(`${lab} : ${eur(vN)} sur ${eur(plaf)}, large marge.`)}
-    }
-    out.push(card(cls,{ok:'Régime micro : aucun souci ✅',warn:'Régime micro : à surveiller ⚠️',bad:'Régime micro : sortie au 1er janvier ❌'}[cls],m.join('<br>')));
-  }
-  // Mention
-  if(franchise!=='bad'){
-    const cibs=d>=new Date('2027-01-01T00:00:00');
-    out.push(card('info','Mention à écrire sur tes factures',`<code>${cibs?'TVA non applicable, art. L. 233-3 du CIBS':'TVA non applicable, art. 293 B du CGI'}</code><br><span class="small">${cibs?'Nouvelle mention depuis le 1er janvier 2027.':"Jusqu'au 31 décembre 2026. À partir du 1er janvier 2027 : « TVA non applicable, art. L. 233-3 du CIBS »."}</span>`));
-  }
-  // E-invoicing
-  const sep27=new Date('2027-09-01T00:00:00');
-  out.push(card('info','Facture électronique : ton calendrier',`✔ Depuis le 1<sup>er</sup> septembre 2026 : tu dois pouvoir <b>recevoir</b> des factures électroniques (plateforme agréée).<br>${d<sep27?`⏳ Dans ${Math.ceil((sep27-d)/86400000)} jours (1<sup>er</sup> septembre 2027) : tu devras <b>émettre</b> tes factures aux entreprises en électronique.`:'✔ Depuis le 1<sup>er</sup> septembre 2027 : tes factures aux entreprises doivent être électroniques.'}<br><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Lire le guide complet</a>`));
-  $('out').innerHTML=out.join('');
+  if(a!=='vente')checks.push({lab:'services',k:'svc',f:S.f.service,m:S.m.service});
+  if(a!=='service')checks.push({lab:a==='mixte'?'total':'ventes',k:'tot',f:S.f.vente,m:S.m.vente});
+  // franchise
+  let st='ok',head,txt,main=checks[0],cur=null;
+  const lost=N1?checks.find(c=>N1[c.k]>c.f.base):null;
+  if(N){main=checks.reduce((x,c)=>N[c.k]/c.f.maj>N[x.k]/x.f.maj?c:x,checks[0]);cur=N[main.k]}
+  if(lost){st='bad';head='Pas de franchise cette année';txt=`Ton CA ${lost.lab} de l'an dernier (${eur(N1[lost.k])}) dépasse le seuil de base de ${eur(lost.f.base)} : tu dois facturer la TVA depuis le 1<sup>er</sup> janvier.`;if(!N){main=lost;cur=N1[lost.k]}}
+  else if(N){const c=main,v=N[c.k];
+    if(v>c.f.maj){st='bad';head='Tu dois facturer la TVA';txt=`Ton CA ${c.lab} (${eur(v)}) dépasse le seuil majoré de ${eur(c.f.maj)} : la TVA est due <b>depuis la date du dépassement</b>.`}
+    else if(v>c.f.base){st='warn';head='Tu restes en franchise jusqu\'au 31 décembre';txt=`Ton CA ${c.lab} (${eur(v)}) a passé le seuil de base de ${eur(c.f.base)}. Tu factureras la TVA à partir du 1<sup>er</sup> janvier. Encore <b>${eur(c.f.maj-v)}</b> avant le seuil majoré.`}
+    else{head='Tu es en franchise de TVA';txt=`Il te reste <b>${eur(c.f.base-v)}</b> de marge avant le seuil de base, soit ${Math.round(v/c.f.base*100)} % utilisés.`;if(v>c.f.base*.85)st='warn'}}
+  else{head='Franchise possible cette année';txt=`Ton CA de l'an dernier est sous le seuil de base. Ajoute ton CA de cette année pour suivre ta marge.`}
+  const scale=main.f.maj*1.15;
+  let html=`<section class="card span hero-card ${st}"><div class="top"><span>Franchise de TVA · ${main.lab}</span>${pill(st)}</div><h2>${head}</h2>`;
+  if(cur!==null)html+=`<div class="bignum">${eur(cur)}<small>${N?'cette année':"l'an dernier"}</small></div>${gauge(cur,scale,[[main.f.base,'base '+eur(main.f.base)],[main.f.maj,'majoré '+eur(main.f.maj)]],st)}`;
+  html+=`<p>${txt}</p>`;
+  if(a==='mixte'&&N)html+=`<div class="lines">${checks.map(c=>`<div><span>CA ${c.lab}</span><b>${eur(N[c.k])} / ${eur(c.f.base)}</b></div>`).join('')}</div>`;
+  html+=`</section>`;
+  // micro
+  let ms='ok',mt=[],mv=null,mc=checks[checks.length-1];
+  for(const c of checks){const vN=N?N[c.k]:null,v1=N1?N1[c.k]:null;
+    if(vN!==null&&vN>c.m&&v1!==null&&v1>c.m){ms='bad';mt.push(`Plafond ${c.lab} dépassé deux années de suite : sortie du régime micro au 1<sup>er</sup> janvier.`)}
+    else if((vN!==null&&vN>c.m)||(v1!==null&&v1>c.m)){if(ms!=='bad')ms='warn';mt.push(`Plafond ${c.lab} dépassé une année : tu restes micro, mais pas deux fois de suite.`)}
+    else if(vN!==null&&vN>c.m*.8){if(ms==='ok')ms='warn';mt.push(`${Math.round(vN/c.m*100)} % du plafond ${c.lab}.`)}}
+  const mval=N?N[mc.k]:N1[mc.k];
+  if(!mt.length)mt.push(`Large marge : ${eur(mc.m-mval)} avant le plafond.`);
+  html+=`<section class="card"><div class="top"><span>Régime micro</span>${pill(ms)}</div><h3>${ms==='ok'?'Aucun risque':ms==='warn'?'À surveiller':'Sortie du régime'}</h3><div class="bignum" style="font-size:40px">${Math.round(mval/mc.m*100)} %<small>du plafond de ${eur(mc.m)}</small></div>${gauge(mval,mc.m,[],ms)}<p>${mt.join(' ')}</p></section>`;
+  // mention
+  const cibs=d>=new Date('2027-01-01T00:00:00');
+  if(st!=='bad'){const m=cibs?'TVA non applicable, art. L. 233-3 du CIBS':'TVA non applicable, art. 293 B du CGI';
+    html+=`<section class="card"><div class="top"><span>Mention sur tes factures</span>${pill('info')}</div><h3>À recopier telle quelle</h3><div class="mention"><span id="mtxt">${m}</span><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('mtxt').textContent);this.textContent='Copié ✓'">Copier</button></div><p>${cibs?'Nouvelle mention obligatoire depuis le 1<sup>er</sup> janvier 2027.':'Valable jusqu\'au 31 décembre 2026. Dès le 1<sup>er</sup> janvier 2027 : « TVA non applicable, art. L. 233-3 du CIBS ».'}</p></section>`}
+  else html+=`<section class="card"><div class="top"><span>Tes factures</span>${pill('bad')}</div><h3>Ajoute la TVA</h3><p>Plus de mention de franchise : indique le taux, le montant HT, la TVA et le TTC. Pense aussi à ta déclaration de TVA.</p></section>`;
+  // e-invoicing
+  const sep=new Date('2027-09-01T00:00:00'),days=Math.ceil((sep-d)/864e5);
+  html+=`<section class="card"><div class="top"><span>Facture électronique</span>${pill(days>0?'warn':'info')}</div>${days>0?`<div class="bignum">${days}<small>jours</small></div><p>Avant le 1<sup>er</sup> septembre 2027 : tes factures aux entreprises devront être électroniques. La réception est déjà obligatoire.</p>`:`<h3>C'est obligatoire</h3><p>Depuis le 1<sup>er</sup> septembre 2027, tes factures aux entreprises sont électroniques.</p>`}<a href="../articles/facture-electronique-micro-entrepreneur-2027.html" style="color:var(--peach);font-size:14.5px">Lire le guide complet →</a></section>`;
+  html+=`<section class="card cta-card"><div class="top"><span>Pack Micro-entreprise · 5 €</span></div><h3>Ne plus jamais y penser</h3><p>Claude tient ton livre des recettes, t'alerte avant ces seuils et produit des factures conformes avec la bonne mention.</p><a class="btn btn-sm" href="https://atelieragentik.gumroad.com/l/apsmzb">Voir le pack →</a></section>`;
+  out.innerHTML=html;
 }
-document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',run));
-syncFields();
-
-run();</script>
+run();
+})();
+</script>
 </body></html>

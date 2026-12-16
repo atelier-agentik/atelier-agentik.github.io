@@ -1,84 +1,98 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adapter son CV à une offre avec l'IA, sans inventer : la méthode en 5 étapes</title>
+<title>Adapter son CV à une offre avec l'IA, sans inventer : la méthode en 5 étapes</title>
 <meta name="description" content="Comment utiliser Claude ou un autre assistant IA pour cibler son CV sur chaque offre d'emploi, passer les logiciels de tri et écrire une candidature qui ne sent pas l'IA. Prompts inclus.">
-<meta name="theme-color" content="#fbfaf7">
-<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="Adapter son CV à une offre avec l'IA, sans inventer : la méthode en 5 étapes">
+<meta property="og:description" content="Comment utiliser Claude ou un autre assistant IA pour cibler son CV sur chaque offre d'emploi, passer les logiciels de tri et écrire une candidature qui ne sent pas l'IA. Prompts inclus.">
+<meta property="og:image" content="https://atelier-agentik.github.io/img/cover-cv-ia.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/logo.png">
-<meta property="og:title" content="Adapter son CV à une offre avec l'IA, sans inventer">
-<meta property="og:image" content="https://atelier-agentik.github.io/img/pack-b.png">
+<script>document.documentElement.classList.add('js')</script>
 <meta property="og:type" content="article">
 </head><body><a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="32" height="32">Atelier Agentik</a>
-<nav class="nav" aria-label="Navigation principale">
-<a href="../outils/seuils-micro-entreprise.html">Simulateur</a>
-<a href="../#articles" aria-current="page">Guides</a>
-<a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits</a>
-<a class="btn btn-primary" href="../#packs">Les packs</a>
-</nav></div></header>
-<main id="contenu"><div class="narrow">
-<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">/</span><a href="../#articles">Guides</a><span aria-hidden="true">/</span>Emploi</nav>
+<div class="nav-shell"><nav class="nav" aria-label="Navigation principale">
+<a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<ul><li><a href="../outils/seuils-micro-entreprise.html">Simulateur</a></li><li><a href="../#guides" aria-current="page">Guides</a></li><li><a href="../#packs">Packs</a></li><li><a href="../#faq">FAQ</a></li></ul>
+<a class="btn btn-orange btn-sm" href="../#packs">Voir les packs</a>
+</nav></div>
+<main id="contenu">
+<header class="article-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span><a href="../#guides">Guides</a><span>/</span>Emploi</nav>
+<h1 class="display h-l">Adapter son CV à une offre avec l'IA, <span class="serif o">sans inventer</span></h1>
+<div class="article-meta"><span>Publié le 16 décembre 2026</span><span>7 minutes de lecture</span><span>Par Atelier Agentik</span></div>
+<div class="article-cover"><img src="../img/art-cv-ia.png" alt="" width="1200" height="630"></div>
+</div></header>
+<div class="reading"><div class="reading-grid">
+<nav class="toc" aria-label="Sommaire"><strong>Sommaire</strong><ol><li><a href="#etape-1-faire-analyser-l-offre">Étape 1 : faire analyser l'offre</a></li><li><a href="#etape-2-mesurer-l-ecart-avec-ton-cv">Étape 2 : mesurer l'écart avec ton CV</a></li><li><a href="#etape-3-reecrire-en-realisations-pas-en-taches">Étape 3 : réécrire en réalisations, pas en tâches</a></li><li><a href="#etape-4-passer-les-logiciels-de-tri-ats">Étape 4 : passer les logiciels de tri (ATS)</a></li><li><a href="#etape-5-une-candidature-courte-qui-ne-sent-pas-l-i">Étape 5 : une candidature courte qui ne sent pas l'IA</a></li><li><a href="#et-ensuite-suivre-et-relancer">Et ensuite : suivre et relancer</a></li></ol></nav>
 <article class="prose">
-<h1>Adapter son CV à une offre avec l'IA, sans inventer : la méthode en 5 étapes</h1>
-<div class="meta"><span>Publié le 16 décembre 2026</span><span>7 minutes de lecture</span><span>Par Atelier Agentik</span></div>
-<nav class="toc" aria-label="Sommaire"><strong>Sommaire</strong><ol><li><a href="#etape-1-faire-analyser-l-offre">Étape 1 : faire analyser l'offre</a></li><li><a href="#etape-2-mesurer-l-ecart-avec-ton-cv">Étape 2 : mesurer l'écart avec ton CV</a></li><li><a href="#etape-3-reecrire-en-realisations-pas-en-taches">Étape 3 : réécrire en réalisations, pas en tâches</a></li><li><a href="#etape-4-passer-les-logiciels-de-tri-ats">Étape 4 : passer les logiciels de tri (ATS)</a></li><li><a href="#etape-5-une-candidature-courte-qui-ne-sent-pas-l-i">Étape 5 : une candidature courte qui ne sent pas l'IA</a></li><li><a href="#et-ensuite-suivre-et-relancer">Et ensuite : suivre et relancer</a></li></ol></nav>
-<p>Envoyer le même CV à toutes les offres, c'est la façon la plus rapide de ne pas avoir de réponse. Le réécrire à chaque fois prend des heures. Un assistant IA comme Claude peut faire le gros du travail en quelques minutes, à condition de lui donner une méthode. Sinon, il produit des textes génériques, voire invente des compétences que tu n'as pas.</p>
+<p class="lede">Envoyer le même CV à toutes les offres, c'est la façon la plus rapide de ne pas avoir de réponse. Le réécrire à chaque fois prend des heures. Un assistant IA comme Claude peut faire le gros du travail en quelques minutes, à condition de lui donner une méthode. Sinon, il produit des textes génériques, voire invente des compétences que tu n'as pas.</p>
 
 <p>Voici la méthode, avec les phrases exactes à lui donner.</p>
 
-<div class="box"><strong>La règle d'or</strong>
+<div class="callout key"><strong>La règle d'or</strong>
 L'IA doit <b>mieux présenter ton vrai parcours</b>, jamais en inventer un. Un recruteur repère vite une compétence gonflée, et un mensonge découvert en entretien ferme la porte.</div>
 
-<h2 id="etape-1-faire-analyser-l-offre">Étape 1 : faire analyser l'offre</h2>
-<p>Avant de toucher au CV, demande à l'IA ce que l'employeur cherche vraiment :</p>
-<div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Voici une offre d'emploi. Liste : l'intitulé exact du poste, les 5 à 8 compétences indispensables, les outils cités, le niveau d'expérience, et ce qui est seulement « un plus ». Ne commente pas, fais juste la liste.</div></div>
+<h2 id="etape-1-faire-analyser-l-offre">Étape 1 : faire analyser l'offre</h2>
+<p>Avant de toucher au CV, demande à l'IA ce que l'employeur cherche vraiment :</p>
+<div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Voici une offre d'emploi. Liste : l'intitulé exact du poste, les 5 à 8 compétences indispensables, les outils cités, le niveau d'expérience, et ce qui est seulement « un plus ». Ne commente pas, fais juste la liste.</div></div>
 <p>Tu obtiens la grille que le recruteur (et son logiciel) va appliquer à ton CV.</p>
 
-<h2 id="etape-2-mesurer-l-ecart-avec-ton-cv">Étape 2 : mesurer l'écart avec ton CV</h2>
+<h2 id="etape-2-mesurer-l-ecart-avec-ton-cv">Étape 2 : mesurer l'écart avec ton CV</h2>
 <div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Voici mon CV. Pour chaque compétence de la liste, dis si elle apparaît dans mon CV (avec les mêmes mots ou d'autres), et liste celles qui manquent. Ensuite, pose-moi au maximum 5 questions pour savoir si j'ai ces compétences sans les avoir écrites.</div></div>
 <p>C'est l'étape que tout le monde saute. Pourtant, c'est souvent là qu'on découvre qu'on maîtrise un outil ou une tâche qu'on a oublié de mentionner.</p>
 
-<h2 id="etape-3-reecrire-en-realisations-pas-en-taches">Étape 3 : réécrire en réalisations, pas en tâches</h2>
-<p>Un recruteur lit une ligne de CV en quelques secondes. « Gestion des commandes » ne dit rien. « Traité 80 commandes par jour et réduit les erreurs de livraison de 30 % » dit tout.</p>
-<div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Réécris mes expériences sous forme de réalisations : verbe d'action + ce que j'ai fait + résultat chiffré. Utilise les mots de l'offre quand ils correspondent à ce que j'ai vraiment fait. N'invente aucun chiffre : s'il en manque un, écris [chiffre à préciser] et je le compléterai.</div></div>
+<h2 id="etape-3-reecrire-en-realisations-pas-en-taches">Étape 3 : réécrire en réalisations, pas en tâches</h2>
+<p>Un recruteur lit une ligne de CV en quelques secondes. « Gestion des commandes » ne dit rien. « Traité 80 commandes par jour et réduit les erreurs de livraison de 30 % » dit tout.</p>
+<div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Réécris mes expériences sous forme de réalisations : verbe d'action + ce que j'ai fait + résultat chiffré. Utilise les mots de l'offre quand ils correspondent à ce que j'ai vraiment fait. N'invente aucun chiffre : s'il en manque un, écris [chiffre à préciser] et je le compléterai.</div></div>
 
-<h2 id="etape-4-passer-les-logiciels-de-tri-ats">Étape 4 : passer les logiciels de tri (ATS)</h2>
-<p>Beaucoup d'entreprises trient les candidatures avec un logiciel avant qu'un humain les lise. Quelques règles simples :</p>
+<h2 id="etape-4-passer-les-logiciels-de-tri-ats">Étape 4 : passer les logiciels de tri (ATS)</h2>
+<p>Beaucoup d'entreprises trient les candidatures avec un logiciel avant qu'un humain les lise. Quelques règles simples :</p>
 <ul>
-<li>une seule colonne, sans tableau, ni icônes, ni zones de texte ;</li>
-<li>des titres de sections classiques : <i>Expérience professionnelle</i>, <i>Formation</i>, <i>Compétences</i> ;</li>
-<li>un PDF « texte » (pas un scan) ou un fichier Word ;</li>
+<li>une seule colonne, sans tableau, ni icônes, ni zones de texte ;</li>
+<li>des titres de sections classiques : <i>Expérience professionnelle</i>, <i>Formation</i>, <i>Compétences</i> ;</li>
+<li>un PDF « texte » (pas un scan) ou un fichier Word ;</li>
 <li>le titre du CV = l'intitulé exact du poste, s'il correspond à ton profil.</li>
 </ul>
 
-<h2 id="etape-5-une-candidature-courte-qui-ne-sent-pas-l-i">Étape 5 : une candidature courte qui ne sent pas l'IA</h2>
-<p>Les recruteurs reconnaissent les lettres générées : « dans un monde en constante évolution », « passionné par l'innovation », « véritable atout »… Demande plutôt :</p>
-<div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Écris un e-mail de candidature de 150 mots maximum. Première phrase sur l'entreprise ou son besoin, pas sur moi. Ensuite 2 preuves chiffrées tirées de mon CV, liées à l'offre. Termine par une proposition d'échange. Interdit : les formules toutes faites et les adjectifs sans preuve.</div></div>
+<h2 id="etape-5-une-candidature-courte-qui-ne-sent-pas-l-i">Étape 5 : une candidature courte qui ne sent pas l'IA</h2>
+<p>Les recruteurs reconnaissent les lettres générées : « dans un monde en constante évolution », « passionné par l'innovation », « véritable atout »… Demande plutôt :</p>
+<div class="prompt"><div class="prompt-head"><span>Prompt à copier</span><button class="copy" type="button">Copier</button></div><div class="prompt-body">Écris un e-mail de candidature de 150 mots maximum. Première phrase sur l'entreprise ou son besoin, pas sur moi. Ensuite 2 preuves chiffrées tirées de mon CV, liées à l'offre. Termine par une proposition d'échange. Interdit : les formules toutes faites et les adjectifs sans preuve.</div></div>
 
-<h2 id="et-ensuite-suivre-et-relancer">Et ensuite : suivre et relancer</h2>
+<h2 id="et-ensuite-suivre-et-relancer">Et ensuite : suivre et relancer</h2>
 <p>Une candidature sans relance est souvent une candidature perdue. Note chaque envoi (date, entreprise, poste, canal) et relance poliment après une dizaine de jours ouvrés sans réponse. Au bout d'un mois, regarde quels canaux te répondent le plus (site de l'entreprise, réseau, annonces) et concentre-toi dessus.</p>
 
-<div class="box cta"><strong>Pour aller plus vite</strong>
-J'ai transformé cette méthode en <b>skills pour Claude</b> : l'assistant applique tout seul ces étapes, calcule un score de correspondance avec l'offre et prépare tes entretiens avec une simulation.<br><br>
-• Le suivi des candidatures est <b>gratuit</b> : <a href="https://github.com/atelier-agentik/skills-claude-fr">atelier-agentik/skills-claude-fr</a>.<br>
-• Le <a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a> complet (CV ciblé, lettres, entretiens, suivi) est à <b>prix libre</b> : si tu cherches un emploi, prends-le gratuitement.</div>
-</article></div></main>
-<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="32" height="32">Atelier Agentik</a>
-<p>Des skills et des guides en français pour que ton assistant IA t'aide vraiment. Sans pub, sans traceur.</p></div>
+<div class="callout sell"><strong>Pour aller plus vite</strong>
+J'ai transformé cette méthode en <b>skills pour Claude</b> : l'assistant applique tout seul ces étapes, calcule un score de correspondance avec l'offre et prépare tes entretiens avec une simulation.<br><br>
+• Le suivi des candidatures est <b>gratuit</b> : <a href="https://github.com/atelier-agentik/skills-claude-fr">atelier-agentik/skills-claude-fr</a>.<br>
+• Le <a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a> complet (CV ciblé, lettres, entretiens, suivi) est à <b>prix libre</b> : si tu cherches un emploi, prends-le gratuitement.<br><a class="btn btn-orange btn-sm" href="https://atelieragentik.gumroad.com/l/zryxwz">Obtenir le Pack Recherche d'emploi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</article></div></div>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href=".././"><img src="../img/logo.png" alt="" width="30" height="30">Atelier Agentik</a>
+<p>Des skills et des guides en français pour que ton assistant IA fasse vraiment le travail. Sans pub, sans traceur, sans inscription.</p></div>
 <div><h4>Ressources</h4><ul>
 <li><a href="../outils/seuils-micro-entreprise.html">Simulateur TVA et plafonds</a></li>
 <li><a href="../articles/facture-electronique-micro-entrepreneur-2027.html">Facture électronique 2027</a></li>
 <li><a href="../articles/adapter-cv-offre-avec-ia.html">Adapter son CV avec l'IA</a></li>
-<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits (GitHub)</a></li></ul></div>
+<li><a href="https://github.com/atelier-agentik/skills-claude-fr">Skills gratuits sur GitHub</a></li></ul></div>
 <div><h4>Packs</h4><ul>
 <li><a href="https://atelieragentik.gumroad.com/l/apsmzb">Pack Micro-entreprise</a></li>
 <li><a href="https://atelieragentik.gumroad.com/l/zryxwz">Pack Recherche d'emploi</a></li>
 <li><a href="https://atelieragentik.gumroad.com/l/mgahk">Paid MCP Server Kit</a></li>
 <li><a href="https://atelieragentik.gumroad.com">Toute la boutique</a></li></ul></div>
 </div>
-<div class="wrap" style="padding-bottom:32px"><small>© 2026 Atelier Agentik · Contenus indicatifs, vérifie toujours les sources officielles.</small></div>
-</footer>
-<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}))</script>
+<div class="legal"><span>© 2026 Atelier Agentik</span><span>Contenus indicatifs : vérifie toujours les sources officielles.</span></div>
+<div class="wordmark" aria-hidden="true">Atelier Agentik</div>
+</div></footer>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.prompt').querySelector('.prompt-body').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1600)})}));
+const links=[...document.querySelectorAll('.toc a')];if(links.length){const hs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const on=()=>{let i=0;hs.forEach((h,k)=>{if(h.getBoundingClientRect().top<140)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))};addEventListener('scroll',on,{passive:true});on()}})();
+</script>
 </body></html>
